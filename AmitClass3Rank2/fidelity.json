@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "target": "AmitClass3Rank2",
+  "discipline": "pure-math",
+  "sources_sha256": "c4520198548eb1e0af456c25461c563ec8557422ded9b1263816cd8dbc288680",
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 1344,
+    "specification_definitions": 3,
+    "compared_theorems": 2,
+    "supporting": 1342,
+    "note": "axiom_reports counts the 1344 standalone #print axioms queries listed in AmitClass3Rank2/Verify.lean (2 compared theorems plus 1342 supporting library declarations), not all public library declarations. Sanity.lean and the 3 specification definitions are counted outside those queries."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "lean_theorem": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+      "informal_statement": "Suppose that for every prime `p` and every Sylow `p`-subgroup `P` of `G`, the subgroup `[[P, P], P]` is either cyclic or isomorphic to `C_p x C_p`. Then for every `k >= 1` and every word `w` in `k` letters, `N_w(1) >= |G|^(k-1)`.",
+      "lean_statement_sha256": "f11967c7d58c56b7fea26e299baf0a27cad40f5f275260c18a100a38658ec8a3",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "AmitClass3Rank2.Sanity.amit_class_three_rank_two_third_layer_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "lean_theorem": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+      "informal_statement": "Suppose that `[[G, G], G]` is cyclic. Then for every `k >= 1` and every word `w` in `k` letters, `N_w(1) >= |G|^(k-1)`.",
+      "lean_statement_sha256": "a4d4e33af50bd300a2e04a436be6c811f624bfd8e1663ba11fb963e99c12361b",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "AmitClass3Rank2.Sanity.amit_class_three_cyclic_third_layer_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+      "kind": "junk_value_api",
+      "justification": "In the cyclic case [Finite G] gives finite G and Fin k is finite. Thus Fin k → G and its subtype identityFibre G w are finite. Both Nat.card terms count elements and the infinite-type zero fallback is unreachable.",
+      "blocking": false
+    },
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+      "kind": "nat_truncating_sub",
+      "justification": "In the cyclic case hk proves 1 ≤ k for k : ℕ. Thus k - 1 is the ordinary difference, including exponent zero and lower bound one for k = 1.",
+      "blocking": false
+    },
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+      "kind": "junk_value_api",
+      "justification": "The Sylow statement assumes [Finite G]. Fin k is finite, so the function space Fin k → G is finite and its subtype defined by FreeGroup.lift g w = 1 is finite too. Neither Nat.card has an infinite argument.",
+      "blocking": false
+    },
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+      "kind": "nat_truncating_sub",
+      "justification": "The Sylow statement binds k : ℕ with hk : 1 ≤ k before w. Underflow in k - 1 is impossible, and k = 1 gives the intended zeroth power equal to one.",
+      "blocking": false
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "AmitClass3Rank2.CyclicOrElementaryRankTwo",
+      "discipline": "pure-math",
+      "canonical_reference": "A cyclic group or a group isomorphic to C_p × C_p for the specified prime p.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "IsCyclic includes the trivial group. Nonempty of a group equivalence to the product of two multiplicatively written additive ZMod p groups requires precisely the stated isomorphism. C1 supplies primality, excluding the integer factors at p = 0, trivial factors at p = 1 and composite moduli."
+    },
+    {
+      "decl": "AmitClass3Rank2.thirdLayer",
+      "discipline": "pure-math",
+      "canonical_reference": "The third lower central subgroup γ₃(S) = [[S,S],S] of S.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each bracket generates the subgroup of commutators. Inverting both arguments preserves the generating set under the alternate convention. map_thirdLayer_top and thirdLayerTopEquiv identify the internal subgroup with its image in G, including for a Sylow subgroup or the whole group."
+    },
+    {
+      "decl": "AmitClass3Rank2.identityFibre",
+      "discipline": "pure-math",
+      "canonical_reference": "The inverse image of the group identity under evaluation of a free word on ordered k-tuples in G.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fin k → G supplies all k coordinates with zero-based labels. FreeGroup.lift extends the assignment by a homomorphism. The set contains exactly the tuples with value 1, including the unique empty tuple for arity zero outside the two claims."
+    }
+  ]
+}

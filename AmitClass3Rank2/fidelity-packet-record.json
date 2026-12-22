@@ -1,0 +1,56 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "c52710a30576b4819a50b134afcc773965338b6f8b8587189d2bbe2b5e8f7d5b",
+    "lake-manifest.json": "e36b9329cfe0e8c599144965bba5599a3a6969d13ccf5faae1f892c60cd9871e",
+    "lakefile.toml": "b7882c0b8173aaf2775ba1d2849e484b447a50753e9956db2375535df38ff244",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "39383f80bb3aa11d6d1a78607c8648bb31a377aefa84e558d305e149429e847a",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "AmitClass3Rank2.amit_class_three_cyclic_third_layer": "∃ (G : Type u_1) (inst : Group G) (_ : Finite G) (_ : Group.IsNilpotent G) (_ : Group.nilpotencyClass G ≤ 3) (_ : IsCyclic ↥(AmitClass3Rank2.thirdLayer ⊤)) (k : ℕ) (_ : 1 ≤ k) (w : FreeGroup (Fin k)), True",
+      "AmitClass3Rank2.amit_class_three_rank_two_third_layer": "∃ (G : Type u_1) (inst : Group G) (_ : Finite G) (_ : Group.IsNilpotent G) (_ : Group.nilpotencyClass G ≤ 3) (_ : ∀ (p : ℕ), Nat.Prime p → ∀ (P : Sylow p G), AmitClass3Rank2.CyclicOrElementaryRankTwo p ↥(AmitClass3Rank2.thirdLayer ↑P)) (k : ℕ) (_ : 1 ≤ k) (w : FreeGroup (Fin k)), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "AmitClass3Rank2.amit_class_three_cyclic_third_layer": "a4d4e33af50bd300a2e04a436be6c811f624bfd8e1663ba11fb963e99c12361b",
+      "AmitClass3Rank2.amit_class_three_rank_two_third_layer": "f11967c7d58c56b7fea26e299baf0a27cad40f5f275260c18a100a38658ec8a3"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "AmitClass3Rank2"
+}

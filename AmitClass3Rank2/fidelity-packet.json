@@ -1,0 +1,70 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "AmitClass3Rank2.CyclicOrElementaryRankTwo",
+      "type": "ℕ → (D : Type u_1) → [Group D] → Prop",
+      "value": "fun (p : ℕ) (D : Type u_1) [Group D] => IsCyclic D ∨ Nonempty (D ≃* Multiplicative (ZMod p) × Multiplicative (ZMod p))"
+    },
+    {
+      "kind": "def",
+      "name": "AmitClass3Rank2.identityFibre",
+      "type": "(G : Type u_1) → [Group G] → {k : ℕ} → FreeGroup (Fin k) → Set (Fin k → G)",
+      "value": "fun (G : Type u_1) [Group G] {k : ℕ} (w : FreeGroup (Fin k)) => {g : Fin k → G | (FreeGroup.lift g) w = 1}",
+      "value_typed": "fun (G : Type u_1) [Group G] {k : ℕ} (w : FreeGroup (Fin k)) =>\n  {g : Fin k → G | ((FreeGroup.lift : (Fin k → G) → FreeGroup (Fin k) →* G) g : FreeGroup (Fin k) → G) w = 1}"
+    },
+    {
+      "kind": "def",
+      "name": "AmitClass3Rank2.thirdLayer",
+      "type": "{G : Type u_1} → [inst : Group G] → Subgroup G → Subgroup G",
+      "value": "fun {G : Type u_1} [Group G] (S : Subgroup G) => ⁅⁅S, S⁆, S⁆"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "AmitClass3Rank2.amit_class_three_cyclic_third_layer",
+      "statement": "∀ (G : Type u_1) [inst : Group G] [Finite G] [Group.IsNilpotent G], Group.nilpotencyClass G ≤ 3 → IsCyclic ↥(AmitClass3Rank2.thirdLayer ⊤) → ∀ (k : ℕ), 1 ≤ k → ∀ (w : FreeGroup (Fin k)), Nat.card G ^ (k - 1) ≤ Nat.card ↑(AmitClass3Rank2.identityFibre G w)",
+      "statement_sha256": "a4d4e33af50bd300a2e04a436be6c811f624bfd8e1663ba11fb963e99c12361b",
+      "statement_typed": "∀ (G : Type u_1) [inst : Group G] [Finite G] [Group.IsNilpotent G], Group.nilpotencyClass G ≤ 3 → IsCyclic ↥(AmitClass3Rank2.thirdLayer ⊤) → ∀ (k : ℕ), 1 ≤ k → ∀ (w : FreeGroup (Fin k)), Nat.card G ^ (k - 1) ≤ Nat.card (↑(AmitClass3Rank2.identityFibre G w) : Type u_1)"
+    },
+    {
+      "name": "AmitClass3Rank2.amit_class_three_rank_two_third_layer",
+      "statement": "∀ (G : Type u_1) [inst : Group G] [Finite G] [Group.IsNilpotent G], Group.nilpotencyClass G ≤ 3 → (∀ (p : ℕ), Nat.Prime p → ∀ (P : Sylow p G), AmitClass3Rank2.CyclicOrElementaryRankTwo p ↥(AmitClass3Rank2.thirdLayer ↑P)) → ∀ (k : ℕ), 1 ≤ k → ∀ (w : FreeGroup (Fin k)), Nat.card G ^ (k - 1) ≤ Nat.card ↑(AmitClass3Rank2.identityFibre G w)",
+      "statement_sha256": "f11967c7d58c56b7fea26e299baf0a27cad40f5f275260c18a100a38658ec8a3",
+      "statement_typed": "∀ (G : Type u_1) [inst : Group G] [Finite G] [Group.IsNilpotent G], Group.nilpotencyClass G ≤ 3 → (∀ (p : ℕ), Nat.Prime p → ∀ (P : Sylow p G), AmitClass3Rank2.CyclicOrElementaryRankTwo p ↥(AmitClass3Rank2.thirdLayer (↑P : Subgroup G))) → ∀ (k : ℕ), 1 ≤ k → ∀ (w : FreeGroup (Fin k)), Nat.card G ^ (k - 1) ≤ Nat.card (↑(AmitClass3Rank2.identityFibre G w) : Type u_1)"
+    }
+  ]
+}

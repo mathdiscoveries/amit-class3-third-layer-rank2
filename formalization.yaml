@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Identity Fibres of Word Maps on Finite Class-<=3 Nilpotent Groups with a Cyclic or Rank-Two Third Layer (a Partial Case of the Amit Conjecture)"
+  description: "Pure-kernel Lean 4.35 + Mathlib formalization of two partial cases of the Amit conjecture. Let G be a finite nilpotent group of nilpotency class at most 3, and let N_w(1) count the tuples g in G^k with w(g) = 1. Theorem 1: if for every prime p and every Sylow p-subgroup P of G the third lower central term [[P, P], P] is cyclic or isomorphic to C_p x C_p, then every word w in k >= 1 letters satisfies N_w(1) >= |G|^(k - 1). Theorem 2: the same bound holds when [[G, G], G] is cyclic. Both of the 2 compared theorems are proved with zero sorry in the proved library, zero native_decide and standard axioms only. Not claimed: class 4 or more, third layers that are neither cyclic nor isomorphic to C_p x C_p (for example C_p^3 or C_4 x C_2), and fibres over elements other than the identity. The Amit conjecture for all finite nilpotent groups stays open. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D15", "20F18", "20F70"]
+
+sources:
+  - title: "Identity Fibres of Word Maps on Finite Class-<=3 Nilpotent Groups with a Cyclic or Rank-Two Third Layer"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
+    type: paper
+    location: "https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research finding. Its written proof (Sections 1 to 22 for the cyclic third layer; Section 13, Corollary N17, with Sections 23 to 27 for the third layer C_p x C_p) is the source of both compared theorems (2 of 2 compared claims proved, zero external Lean barriers). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Characters and solutions to equations in finite groups"
+    authors:
+      - "Alon Amit"
+      - "Uzi Vishne"
+    id: "doi:10.1142/S0219498811004690"
+    type: paper
+    location: "https://doi.org/10.1142/S0219498811004690"
+    relationship: background
+    note: "J. Algebra Appl. 10(4) (2011), 675-686. Introduces the counting functions N_w as class functions and studies when they are characters; it does not state the conjecture. Read in full (published version, copy on the second author's university page); proofs not checked."
+  - title: "On the probability of satisfying a word in nilpotent groups of class 2"
+    authors:
+      - "Matthew Levy"
+    id: "arxiv:1101.4286"
+    type: paper
+    location: "https://arxiv.org/abs/1101.4286"
+    relationship: background
+    note: "Proves the identity-fibre bound for nilpotency class 2 (Theorem 1.1) and its passage to semidirect products with an abelian normal factor (Proposition 1.3). Section 1 read."
+  - title: "Words and characters in finite p-groups"
+    authors:
+      - "Ainhoa Iniguez Goizueta"
+      - "Josu Sangroniz"
+    id: "arxiv:1406.5395"
+    type: paper
+    location: "https://arxiv.org/abs/1406.5395"
+    relationship: background
+    note: "Second proof of the identity-fibre bound for nilpotency class 2 (Theorem 3.2). Section 1 read; Section 3 read. J. Algebra 2017."
+  - title: "Enumerating fibres of commutator words over p-groups"
+    authors:
+      - "Matthew Levy"
+    id: "arxiv:1602.04093"
+    type: paper
+    location: "https://arxiv.org/abs/1602.04093"
+    relationship: background
+    note: "Products of commutators in class less than p and exponent p, through the Frobenius character formula. Section 1 read."
+  - title: "Word problems for finite nilpotent groups"
+    authors:
+      - "Rachel D. Camina"
+      - "Ainhoa Iniguez"
+      - "Anitha Thillaisundaram"
+    id: "arxiv:2005.03634"
+    type: paper
+    location: "https://arxiv.org/abs/2005.03634"
+    relationship: background
+    note: "States the conjecture as known only in class 2. Section 1 read. Arch. Math. 2020."
+  - title: "The Amit-Ashurst conjecture for finite metacyclic p-groups"
+    authors:
+      - "Rachel D. Camina"
+      - "William Cocke"
+      - "Anitha Thillaisundaram"
+    id: "arxiv:2201.04860"
+    type: paper
+    location: "https://doi.org/10.1007/s40879-023-00644-x"
+    relationship: background
+    note: "Section 3 (The Polynomial Argument) applies Warning's second theorem to a word with values in a central subgroup of order p; the counting of one central equation by this polynomial method is credited to it. Section 1 read; Section 2 read; Section 3 read."
+  - title: "Automorphic word maps and Amit-Ashurst conjecture"
+    authors:
+      - "Harish Kishnani"
+      - "Amit Kulshrestha"
+    id: "arxiv:2309.09010"
+    type: paper
+    location: "https://doi.org/10.1515/jgth-2023-0151"
+    relationship: background
+    note: "Journal version at https://www.degruyterbrill.com/document/doi/10.1515/jgth-2023-0151/html. Bounds for class 2 in any number of variables. Section 1 read (arXiv version). J. Group Theory 2024."
+  - title: "Explicit Finite p-Group Counterexamples to the Amit-Ashurst Conjecture"
+    authors:
+      - "Shihao Wang"
+      - "Zhiwei Zheng"
+    id: "https://hexagonmath.org/2610.00563v1"
+    type: paper
+    location: "Hexagon 2610.00563v1 (2026), Theorem 1.1 and Remark 5.4"
+    relationship: background
+    note: "Claims counterexamples to the stronger all-fibres statement in class 2, not to the identity-fibre bound. Section 1 read (with Theorem 1.1); Remark 5.4 read. The construction was not checked."
+  - title: "On the probability of satisfying a word in a group"
+    authors:
+      - "Miklos Abert"
+    id: "arXiv:math/0504312"
+    type: paper
+    location: "https://arxiv.org/abs/math/0504312"
+    relationship: background
+    note: "Attributes to Amit, from a manuscript then in preparation, the conjecture that the identity probability is at least 1/|G| for every word when G is nilpotent (page 2). Full text read; proofs not checked."
+  - title: "The Probability Distribution of Word Maps on Finite Groups"
+    authors:
+      - "William Cocke"
+      - "Meng-Che \"Turbo\" Ho"
+    id: "arXiv:1807.07111"
+    type: paper
+    location: "https://arxiv.org/abs/1807.07111"
+    relationship: background
+    note: "A finite group is nilpotent exactly when every surjective word map on it has a uniform distribution (Theorem B). Section 1 read; Theorem 8 read."
+  - title: "Word fibres over finite chain rings and the Amit-Ashurst conjecture for metacyclic groups"
+    authors:
+      - "H. Zweiman"
+    id: "https://github.com/Hwzw/algebra-number-theory-drafts/blob/b84060823a0765d09085c810b809d4e8fbfab21e/papers/P38-chain-ring-word-fibres/manuscript.md"
+    type: other
+    location: "https://github.com/Hwzw/algebra-number-theory-drafts/blob/b84060823a0765d09085c810b809d4e8fbfab21e/papers/P38-chain-ring-word-fibres/manuscript.md"
+    relationship: background
+    note: "Unrefereed draft of 9 September 2026 (Zweiman 2026). Theorem 1.1 states the Amit-Ashurst bound for nilpotent metacyclic groups; Theorem 1.2 states it for p-groups with an elementary abelian normal subgroup and cyclic quotient. Overlaps the class-three identity bound proved here for those groups. Theorem statements read; proofs not checked."
+  - title: "Exact Word-Map Distributions on Four-by-Four Unitriangular Groups"
+    authors:
+      - "A. Ferudun"
+    id: "doi:10.5281/zenodo.23142917"
+    type: other
+    location: "https://doi.org/10.5281/zenodo.23142917"
+    relationship: background
+    note: "Unrefereed report AMR-011-0049 (2026). States the Amit-Ashurst bound for the groups UT_4 over finite fields (Corollary 3) and an identity bound for full unitriangular groups of every dimension (Proposition 4). Read in full; proofs not checked."
+related_formalizations: []
+
+status:
+  scope: "Lean 4.35 + Mathlib formalization proving 2 of 2 compared theorems in comparator.json (amit_class_three_rank_two_third_layer and amit_class_three_cyclic_third_layer) with zero external Lean barriers. AmitClass3Rank2/Verify.lean runs 1344 standalone #print axioms queries on public proved theorems and lemmas, including both compared theorems; AmitClass3Rank2/Sanity.lean holds 22 lemmas: 2 hypothesis-satisfiability witnesses in the exact binder form of the compared theorems, 2 stronger witnesses giving an exact class-3 example, 14 affirmative and negative tests of the 3 specification definitions, and 4 helper lemmas. The proved library uses zero sorry, zero native_decide and the standard axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds the 2 intentional Palomar Comparator sorry placeholders. Covers finite nilpotent groups of class at most 3 whose Sylow third lower central terms are each cyclic or isomorphic to C_p x C_p, for every prime and every word; class 4 or more, other third layers (for example C_p^3 or C_4 x C_2) and fibres over elements other than the identity are not claimed, and the Amit conjecture stays open in general."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4.35.0 kernel checking (lake build and AmitClass3Rank2/Verify.lean axiom checks on the proved library, while Challenge.lean holds Palomar Comparator sorry placeholders; mechanical Palomar Comparator verification runs in the Palomar submission pipeline after submission); raw prompt and session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the mathematical content of the two compared statements. The third lower central term of a subgroup S is formalized as the iterated commutator subgroup [[S, S], S] (Mathlib's commutator of subgroups), and C_p x C_p as Multiplicative (ZMod p) x Multiplicative (ZMod p) up to group isomorphism. The identity fibre is the set of maps g : Fin k -> G with FreeGroup.lift g w = 1, and its size is Nat.card of that set; |G|^(k - 1) uses natural-number subtraction under the hypothesis k >= 1. Nothing is claimed for class 4 or more, for third layers that are neither cyclic nor isomorphic to C_p x C_p, or for fibres over elements other than the identity."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Verified by a full-kernel Lean 4.35.0 build covering both compared theorems in Solution.lean / comparator.json, 1344 standalone #print axioms queries in AmitClass3Rank2/Verify.lean, and AmitClass3Rank2/Sanity.lean (2 hypothesis-satisfiability witnesses in the exact binder form of the compared theorems, 2 stronger class-3 witnesses, 14 tests of the 3 specification definitions and 4 helper lemmas), with zero sorry outside Challenge.lean's 2 specification placeholders, zero native_decide, and standard axioms only. An automated statement-fidelity assessment, documented in AmitClass3Rank2/fidelity.json, compares both formal theorem statements and all 3 specification definitions against the informal statements and signs off the flagged arithmetic checks. Mechanical Palomar Comparator verification and automated editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "AmitClass3Rank2"
+  theorems:
+    - name: "amit_class_three_rank_two_third_layer"
+      informal: "Theorem 1: let G be a finite nilpotent group of nilpotency class at most 3 such that, for every prime p and every Sylow p-subgroup P of G, the subgroup [[P, P], P] is cyclic or isomorphic to C_p x C_p. Then for every k >= 1 and every word w in the free group on k letters, the number of tuples g in G^k with w(g) = 1 is at least |G|^(k - 1)."
+    - name: "amit_class_three_cyclic_third_layer"
+      informal: "Theorem 2: let G be a finite nilpotent group of nilpotency class at most 3 whose third lower central term [[G, G], G] is cyclic. Then for every k >= 1 and every word w in the free group on k letters, the number of tuples g in G^k with w(g) = 1 is at least |G|^(k - 1)."

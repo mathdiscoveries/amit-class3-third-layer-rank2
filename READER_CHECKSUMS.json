@@ -1,0 +1,70 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "6c571eebd82ee6cdacdb8fc1bac397f0cbbacfa6007dbd3788b52358f6fd8896",
+      "source_lines": 55,
+      "reader_sha256": "f12d3335b38ec44ba80771d88aa5034b290a801c76307ca07feb9738ef84f62c",
+      "reader_lines": 60,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "AmitClass3Rank2/fidelity-packet-record.json",
+      "source_sha256": "0ac589766e5c3bc40cd1b1a48ff49210bcf1940b0eeb14d56e899848860ee66b",
+      "source_lines": 61,
+      "reader_sha256": "005af82924d6bb33bfede8cf0243029ee8311e365d2f567254253a686b3e2016",
+      "reader_lines": 56,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "AmitClass3Rank2/fidelity.json",
+      "source_sha256": "53632f0ee23b9bfd8095f5c80ec869dccf9d3639fa17acf875f6233f05df062a",
+      "source_lines": 129,
+      "reader_sha256": "5ef36ee3b1dc39deeeb0b26d2e2f22af40bf1978f02af313e7de43cd577a9628",
+      "reader_lines": 96,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "AmitClass3Rank2/receipt.json",
+      "source_sha256": "62126ee91195ddc0d98b25a40c9f12061501c7f0a6959a22da8da920ba5dff78",
+      "source_lines": 12186,
+      "reader_sha256": "5c71f33b5e4616f1835baec2c4bffb33fd7fcdfbfa5bfd9cae7409f58faf14bc",
+      "reader_lines": 12099,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "0be26483408a1eb84a43fc98810906a166cff1706ed7af84bb1b0a78830ce9cd",
+      "source_lines": 11,
+      "reader_sha256": "8a553802dc7970eaf0242327e66ddb7838e58a57fec447647c2c458e3993b15a",
+      "reader_lines": 10,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "96907fb16bb7b3e9d160cd66daf8168120af25023ca3128f68ce73c8957190e7",
+      "source_lines": 52,
+      "reader_sha256": "0ffed802bd2d55dde4ffc47ff69dff0a2926326ade2b8aa8d6db702f34aebe9b",
+      "reader_lines": 54,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "62e1e9b7548850acb9370d776b910fdfe9f81ad890e14eec2dd5a732f11fdba6",
+      "source_lines": 172,
+      "reader_sha256": "9a7c14fae26484c99030cb84b386c6845efd61e6ec9db773b181a790ad086d62",
+      "reader_lines": 169,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "seat-receipts/blind-audit-9a6d9a-20261221T065226Z.json",
+      "source_sha256": "c6a1b350e6dc965b6d4b83184ec07ee193373bb011bb8986b6a37e48da7057ea",
+      "source_lines": 36,
+      "reader_sha256": "b2c23d21d5f1dd80186ef6e92c16dde0245619169367f46d18b13e0a76b0b9c5",
+      "reader_lines": 32,
+      "summary": "standalone reader metadata export; relative paths normalized"
+    }
+  ]
+}
