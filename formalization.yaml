@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Identity Fibres of Word Maps on Finite Class-<=3 Nilpotent Groups with a Cyclic or Rank-Two Third Layer (a Partial Case of the Amit Conjecture)"
+  name: "Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture"
   description: "Pure-kernel Lean 4.35 + Mathlib formalization of two partial cases of the Amit conjecture. Let G be a finite nilpotent group of nilpotency class at most 3, and let N_w(1) count the tuples g in G^k with w(g) = 1. Theorem 1: if for every prime p and every Sylow p-subgroup P of G the third lower central term [[P, P], P] is cyclic or isomorphic to C_p x C_p, then every word w in k >= 1 letters satisfies N_w(1) >= |G|^(k - 1). Theorem 2: the same bound holds when [[G, G], G] is cyclic. Both of the 2 compared theorems are proved with zero sorry in the proved library, zero native_decide and standard axioms only. Not claimed: class 4 or more, third layers that are neither cyclic nor isomorphic to C_p x C_p (for example C_p^3 or C_4 x C_2), and fibres over elements other than the identity. The Amit conjecture for all finite nilpotent groups stays open. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["20D15", "20F18", "20F70"]
 
 sources:
-  - title: "Identity Fibres of Word Maps on Finite Class-<=3 Nilpotent Groups with a Cyclic or Rank-Two Third Layer"
+  - title: "Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
@@ -49,7 +49,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1406.5395"
     relationship: background
-    note: "Second proof of the identity-fibre bound for nilpotency class 2 (Theorem 3.2). Section 1 read; Section 3 read. J. Algebra 2017."
+    note: "Second proof of the identity-fibre bound for nilpotency class 2 (Theorem 2.4). Separate later results on fibre-counting functions of class-2 p-groups: generalized characters for every prime (Theorem 3.2), characters for odd p (Theorem 4.3), and a criterion for the power words x^(2^r) on 2-groups (Theorem 5.6). Sections 1, 2 and 3 read; statements of Theorems 4.3 and 5.6 read. J. Algebra 2017."
   - title: "Enumerating fibres of commutator words over p-groups"
     authors:
       - "Matthew Levy"

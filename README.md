@@ -1,4 +1,4 @@
-# Identity Fibres of Word Maps on Finite Class-≤3 Nilpotent Groups with a Cyclic or Rank-Two Third Layer (a Partial Case of the Amit Conjecture)
+# Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture
 
 Standalone Lean 4.35.0 + Mathlib formalization (`AmitClass3Rank2`) proving two partial cases of the Amit conjecture. Let `G` be a finite nilpotent group of nilpotency class at most `3`, let `w ∈ F_k` be a word in `k ≥ 1` letters, and let `N_w(1) = |{g ∈ G^k : w(g) = 1}|` be the size of the identity fibre of the word map.
 
@@ -22,10 +22,10 @@ All 2 of 2 compared theorems in `comparator.json` are proved unconditionally wit
 - `AmitClass3Rank2/{ClassThree, ClassTwoPower, Multilinear, SmithForm, WordReduction, DescendedBrackets}.lean` — commutator calculus in class at most `3`, the commutator and triple commutator as multilinear maps, the alternating Smith form of a word, and moving its exponent sum onto one letter.
 - `AmitClass3Rank2/{Reduction, Lifting, SubgroupSlice}.lean` — reduction to Sylow subgroups, digit-by-digit lifting, and slices over an intermediate subgroup.
 - `AmitClass3Rank2/{PolyMap, SupportBound, Cubic, Singular, HomDensity, PowerDensity, ScalarDensity, ScalarLift, SplitDensity, AbelianSampling, QuadraticLift}.lean` — polynomial maps on finite abelian `p`-groups, support bounds over prime fields, cubic forms and their singular zeros, and density bounds for the central equations.
-- `AmitClass3Rank2/{AbsorbedPairs, CentralPairs*, OneDigit*, TailShiftOne, ExpandedSlice, EndpointSlice, UnitRowShift, CyclicAction, CyclicCount, CyclicUnitRow, Subcase13b, ProportionalDecomp, ProportionalCount, ProportionalWitness, SymplecticShear, RankTwoW*}.lean` — Sections 11 to 22 of the source proof (cyclic third layer).
+- `AmitClass3Rank2/{AbsorbedPairs, CentralPairs*, OneDigit*, TailShiftOne, ExpandedSlice, EndpointSlice, UnitRowShift, CyclicAction, CyclicCount, CyclicUnitRow, Subcase13b, ProportionalDecomp, ProportionalCount, ProportionalWitness, SymplecticShear, RankTwoW*}.lean` — Sections 11 to 22 of the longer written source proof (cyclic third layer). That proof is kept with the finding in `evidence/proofs/` (15 files); section numbers in this list refer to it, not to the paper.
 - `AmitClass3Rank2/CyclicComplete.lean` — Theorem 2.
-- `AmitClass3Rank2/{NoncyclicSetup, NoncyclicUnitPair, NoncyclicWeffOne, NoncyclicAbsorb*}.lean` — foundations for third layer `C_p × C_p` and its absorbable-pair, unit-pair and `w_eff = 1` branches (Section 13, Corollary N17 and Section 25.1 of the source proof).
-- `AmitClass3Rank2/Interm*.lean` — Sections 23 to 27 of the source proof (the intermediate regime for third layer `C_p × C_p`).
+- `AmitClass3Rank2/{NoncyclicSetup, NoncyclicUnitPair, NoncyclicWeffOne, NoncyclicAbsorb*}.lean` — foundations for third layer `C_p × C_p` and its absorbable-pair, unit-pair and `w_eff = 1` branches (Section 13, Corollary N17 and Section 25.1 of the longer source proof).
+- `AmitClass3Rank2/Interm*.lean` — Sections 23 to 27 of the longer source proof (the intermediate regime for third layer `C_p × C_p`).
 - `AmitClass3Rank2/RankTwoComplete.lean` — Theorem 1.
 - `AmitClass3Rank2/Verify.lean` — 1344 standalone `#print axioms` queries on public proved theorems and lemmas, including both compared theorems.
 - `AmitClass3Rank2/Sanity.lean` — 22 sanity lemmas: 2 hypothesis-satisfiability witnesses in the exact binder form of the compared theorems (the dihedral group of order 16 and its square, which have class exactly `3` and third layers `C_2` and `C_2 × C_2`), 2 stronger class-`3` witnesses, 14 affirmative and negative tests of the 3 specification definitions, and 4 helper lemmas.
@@ -34,7 +34,7 @@ All 2 of 2 compared theorems in `comparator.json` are proved unconditionally wit
 
 - Alon Amit and Uzi Vishne (2011), *Characters and solutions to equations in finite groups*, J. Algebra Appl. 10(4), 675-686, [doi:10.1142/S0219498811004690](https://doi.org/10.1142/S0219498811004690) (read in full; proofs not checked). It introduces the counting functions of words as class functions; it does not state the conjecture.
 - Matthew Levy (2011), *On the probability of satisfying a word in nilpotent groups of class 2*, `arXiv:1101.4286` (Section 1 read).
-- Ainhoa Iniguez Goizueta and Josu Sangroniz (2014), *Words and characters in finite p-groups*, `arXiv:1406.5395` (Section 1 read; Section 3 read).
+- Ainhoa Iniguez Goizueta and Josu Sangroniz (2014), *Words and characters in finite p-groups*, `arXiv:1406.5395` (Sections 1, 2 and 3 read; the class-two identity bound is Theorem 2.4).
 - Matthew Levy (2016), *Enumerating fibres of commutator words over p-groups*, `arXiv:1602.04093` (Section 1 read).
 - Rachel D. Camina, Ainhoa Iniguez, and Anitha Thillaisundaram (2020), *Word problems for finite nilpotent groups*, `arXiv:2005.03634` (Section 1 read).
 - Rachel D. Camina, William Cocke, and Anitha Thillaisundaram (2022), *The Amit-Ashurst conjecture for finite metacyclic p-groups*, `arXiv:2201.04860`, [doi:10.1007/s40879-023-00644-x](https://doi.org/10.1007/s40879-023-00644-x) (Section 1 read; Section 2 read; Section 3 read). The counting of one central equation by the polynomial method of its Section 3 is credited to this paper.

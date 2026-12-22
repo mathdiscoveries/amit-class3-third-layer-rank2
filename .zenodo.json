@@ -5,7 +5,7 @@
       "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
-  "title": "Identity Fibres of Word Maps on Finite Class-<=3 Nilpotent Groups with a Cyclic or Rank-Two Third Layer (a Partial Case of the Amit Conjecture)",
+  "title": "Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture",
   "description": "Standalone Lean 4.35 + Mathlib formalization proving two partial cases of the Amit conjecture. Let G be a finite nilpotent group of nilpotency class at most 3 and let N_w(1) count the tuples g in G^k with w(g) = 1 for a word w in k >= 1 letters. Theorem 1: if for every prime p and every Sylow p-subgroup P of G the third lower central term [[P, P], P] is cyclic or isomorphic to C_p x C_p, then N_w(1) >= |G|^(k - 1). Theorem 2: the same bound holds when [[G, G], G] is cyclic. All 2 of 2 compared theorems are proved unconditionally (zero sorry in the proved library while Challenge.lean holds 2 Palomar Comparator sorry placeholders, zero native_decide, zero external Lean barriers, standard axioms only). Class 4 or more, other third layers (for example C_p^3 or C_4 x C_2) and fibres over elements other than the identity are not claimed; the Amit conjecture stays open in general. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/amit-class3-third-layer-rank2",
   "upload_type": "software",
   "access_right": "open",
