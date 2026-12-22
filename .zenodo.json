@@ -51,9 +51,14 @@
       "resource_type": "publication-article"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.23142917",
+      "identifier": "10.5281/zenodo.23142917",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "10.1109/TIT.1970.1054545",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

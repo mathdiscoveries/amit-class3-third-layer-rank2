@@ -44,6 +44,7 @@ All 2 of 2 compared theorems in `comparator.json` are proved unconditionally wit
 - A. Ferudun (2026), *Exact Word-Map Distributions on Four-by-Four Unitriangular Groups*, report AMR-011-0049, [doi:10.5281/zenodo.23142917](https://doi.org/10.5281/zenodo.23142917) (read in full; proofs not checked). It states the Amit-Ashurst bound for the groups UT_4 over finite fields and an identity bound for full unitriangular groups of every dimension.
 - Miklos Abert (2005), *On the probability of satisfying a word in a group*, [arXiv:math/0504312](https://arxiv.org/abs/math/0504312) (full text read; proofs not checked). Page 2 attributes the conjecture to Amit, from a manuscript then in preparation.
 - William Cocke and Meng-Che Ho (2018), *The Probability Distribution of Word Maps on Finite Groups*, [arXiv:1807.07111](https://arxiv.org/abs/1807.07111) (Section 1 read; Theorem 8 read).
+- T. Kasami and N. Tokura (1970), *On the weight structure of Reed-Muller codes*, IEEE Transactions on Information Theory 16(6), 752-759, [doi:10.1109/TIT.1970.1054545](https://doi.org/10.1109/TIT.1970.1054545) (abstract read; full text not read). It classifies the Reed-Muller codewords of weight less than twice the minimum weight. Two lemmas in the written proof of the case `p = 2`, `h = 3` with third layer `C_2 × C_2` (Lemmas N16a and N16b, Section R13.11.5 of the paper's appendix) are special cases. The written proof proves them directly, and no novelty is claimed for them.
 
 The Lean proofs have no external citation hypotheses.
 

@@ -129,6 +129,15 @@ sources:
     location: "https://doi.org/10.5281/zenodo.23142917"
     relationship: background
     note: "Unrefereed report AMR-011-0049 (2026). States the Amit-Ashurst bound for the groups UT_4 over finite fields (Corollary 3) and an identity bound for full unitriangular groups of every dimension (Proposition 4). Read in full; proofs not checked."
+  - title: "On the weight structure of Reed-Muller codes"
+    authors:
+      - "T. Kasami"
+      - "N. Tokura"
+    id: "doi:10.1109/TIT.1970.1054545"
+    type: paper
+    location: "https://doi.org/10.1109/TIT.1970.1054545"
+    relationship: background
+    note: "IEEE Transactions on Information Theory 16(6) (1970), 752-759. Classifies the Reed-Muller codewords of weight less than twice the minimum weight. Two lemmas of the written proof (Lemmas N16a and N16b, Section R13.11.5 of the paper's appendix) are special cases; they are proved there directly, no novelty is claimed for them, and no Lean theorem has this result as a hypothesis. Abstract read; full text not read."
 related_formalizations: []
 
 status:
