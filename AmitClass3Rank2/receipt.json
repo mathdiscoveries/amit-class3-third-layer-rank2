@@ -84,7 +84,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "AmitClass3Rank2/Sanity.lean",
   "source_files": 98,
-  "sources_sha256": "c4520198548eb1e0af456c25461c563ec8557422ded9b1263816cd8dbc288680",
+  "sources_sha256": "0ed5ed54198b50c220876bfbbcb16a573e36dd96ada303c4ba6141c3c00c5f99",
   "per_file_sha256": {
     "AmitClass3Rank2.lean": "06530e4ab9f3dd1f2c08abeea5946ef60cb555fae020c6f6aac453dc9e87d928",
     "AmitClass3Rank2/AbelianSampling.lean": "db8fa40f1efe7ee35c5c9d27f08dc5f85537ad9f8bb9304cde3f980d179c4bc3",
@@ -182,11 +182,11 @@
     "AmitClass3Rank2/SymplecticShear.lean": "118164b5e36f1ff396dd5134b36a23b2ec226d35a75d38f5c6cc410ef29ccac7",
     "AmitClass3Rank2/TailShiftOne.lean": "c0d331d8ffd79489ed7a987f0d0943a064d9c3e7efd7dd5c40177832fb0e30fa",
     "AmitClass3Rank2/UnitRowShift.lean": "dcc142657ef8ce986238cf7c394bded1d00b90df25f035ee0ac9d2d0a63e0dc6",
-    "AmitClass3Rank2/Verify.lean": "3dec8d41c64d512426333c48912b700e135e75f4191df2497f55e5d7e0938fad",
+    "AmitClass3Rank2/Verify.lean": "4c79b59882bb9a42277bbea8d1dfcecfe9b90896f0d5cdec3b0081902c357fcc",
     "AmitClass3Rank2/WordReduction.lean": "b2f8af7b931e030896ea961168448f16c939cf77c7436c43c7589ffdfc4b16ca"
   },
   "inputs_sha256": {
-    "AmitClass3Rank2/Verify.lean": "3dec8d41c64d512426333c48912b700e135e75f4191df2497f55e5d7e0938fad",
+    "AmitClass3Rank2/Verify.lean": "4c79b59882bb9a42277bbea8d1dfcecfe9b90896f0d5cdec3b0081902c357fcc",
     "AmitClass3Rank2.lean": "06530e4ab9f3dd1f2c08abeea5946ef60cb555fae020c6f6aac453dc9e87d928",
     "AmitClass3Rank2/AbelianSampling.lean": "db8fa40f1efe7ee35c5c9d27f08dc5f85537ad9f8bb9304cde3f980d179c4bc3",
     "AmitClass3Rank2/AbsorbedPairs.lean": "b730bc5d9b5c41aac0fc4316655b212af26267cab0110e600c3e3b8b6b3b6a7d",

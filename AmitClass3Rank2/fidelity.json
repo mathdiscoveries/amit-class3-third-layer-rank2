@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "AmitClass3Rank2",
   "discipline": "pure-math",
-  "sources_sha256": "c4520198548eb1e0af456c25461c563ec8557422ded9b1263816cd8dbc288680",
+  "sources_sha256": "0ed5ed54198b50c220876bfbbcb16a573e36dd96ada303c4ba6141c3c00c5f99",
   "external_hypotheses": [],
   "open_problems": [],
   "verdict": "PASS",
@@ -92,5 +92,6 @@
       "fidelity": "exact",
       "notes": "Fin k → G supplies all k coordinates with zero-based labels. FreeGroup.lift extends the assignment by a homomorphism. The set contains exactly the tuples with value 1, including the unique empty tuple for arity zero outside the two claims."
     }
-  ]
+  ],
+  "shipped_source_files": 98
 }

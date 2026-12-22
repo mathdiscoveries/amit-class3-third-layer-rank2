@@ -10,8 +10,8 @@ public import AmitClass3Rank2
 /-!
 # Axiom Verification (`AmitClass3Rank2.Verify`)
 
-Audits the public declarations of `AmitClass3Rank2` via `#print axioms`. The two compared
-theorems join this list when their proofs are in place; the entries below are reductions.
+Runs 1,344 selected `#print axioms` queries: both compared theorems and 1,342 supporting library
+declarations of `AmitClass3Rank2`. The list does not cover every public declaration.
 -/
 
 #print axioms AmitClass3Rank2.AbsorbAlg.func_triple_funcKer_eq_zero
