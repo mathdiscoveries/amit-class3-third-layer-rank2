@@ -18,13 +18,15 @@ import Mathlib.Tactic.Ring
 
 Closes `h = alg.conjRank = 4` with `dim W = 3` and `∀ χ ≠ 0, 2 ≤ alg.funcRank χ` for every prime
 `p ≥ 2`, every arity `m ≥ 0`, and arbitrary `K = ker Γ`, entirely in pure-kernel Lean 4 (zero
-`native_decide`, zero brute-force enumeration):
+`native_decide`, with a finite decision in the binary irreducible case).
 1. Orbit-free all-prime (`p ≥ 2`) `β(V, K) = 0` closure `partialSplit_h4_zeroK` (including the
    self-contained `p = 2` `inv_t` refinement via `T₀' = span(e₁' + e₂', t_nil)`).
 2. Elementary all-prime (`p ≥ 2`) 5-orbit Kronecker classification (`h4_L2`, `h4_diag`,
    `h4_L1_M1`, `h4_jordan`, `h4_irred`).
 3. Arbitrary-`K` closure for all 5 orbits across all odd `p ≥ 3` (Theorem N12) and `p = 2`
-   (pure algebraic `PartialSplit alg 1` constructions for `κ = 1`).
+   (constructing `PartialSplit alg 1` for `κ = 1`). In the irreducible case at `p = 2`,
+   `irred_norm_onto` in `NoncyclicAbsorbH4Irred.lean` proves solvability of the norm
+   equation by exhaustive finite decision over `ZMod 2` with kernel-checked `decide +revert`.
 -/
 
 public section

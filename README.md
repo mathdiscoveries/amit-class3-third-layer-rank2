@@ -30,6 +30,16 @@ All 2 of 2 compared theorems in `comparator.json` are proved unconditionally wit
 - `AmitClass3Rank2/Verify.lean` — 1344 standalone `#print axioms` queries on public proved theorems and lemmas, including both compared theorems.
 - `AmitClass3Rank2/Sanity.lean` — 22 sanity lemmas: 2 hypothesis-satisfiability witnesses in the exact binder form of the compared theorems (the dihedral group of order 16 and its square, which have class exactly `3` and third layers `C_2` and `C_2 × C_2`), 2 stronger class-`3` witnesses, 14 affirmative and negative tests of the 3 specification definitions, and 4 helper lemmas.
 
+## Source checksums
+
+There are 100 Lean files. In the reader export, “shipped” in the
+`sources_sha256` note in `READER_CHECKSUMS.json` refers to the 98 files
+listed under `per_file_sha256` in `AmitClass3Rank2/receipt.json`.
+The count `shipped_source_files` in `fidelity.json` has the same scope.
+The other two files are the comparator entry points. `Challenge.lean`
+states the specifications and `Solution.lean` imports the proofs.
+Neither contributes to that aggregate digest.
+
 ## Prior Work and References
 
 - Alon Amit and Uzi Vishne (2011), *Characters and solutions to equations in finite groups*, J. Algebra Appl. 10(4), 675-686, [doi:10.1142/S0219498811004690](https://doi.org/10.1142/S0219498811004690) (read in full; proofs not checked). It introduces the counting functions of words as class functions; it does not state the conjecture.
@@ -51,5 +61,3 @@ The Lean proofs have no external citation hypotheses.
 ## Disclosure
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion archive: <https://mathdiscoveries.org/results/amit-class3-third-layer-rank2>.
-
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
