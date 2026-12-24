@@ -230,14 +230,6 @@
       "reader_sha256": "bbc45d364583c4f055deec6b1d621dc6a9a46431a9a6ee5d542db7e2ca4e866e",
       "reader_lines": 178,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "seat-receipts/blind-audit-9a6d9a-20261221T065226Z.json",
-      "source_sha256": "c6a1b350e6dc965b6d4b83184ec07ee193373bb011bb8986b6a37e48da7057ea",
-      "source_lines": 36,
-      "reader_sha256": "b2c23d21d5f1dd80186ef6e92c16dde0245619169367f46d18b13e0a76b0b9c5",
-      "reader_lines": 32,
-      "summary": "standalone reader metadata export; relative paths normalized"
     }
   ]
 }
