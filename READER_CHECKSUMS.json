@@ -216,14 +216,6 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CITATION.cff",
-      "source_sha256": "8f4b7865ff1fd84e7d3b5d9f8314be4fbef3e37f33a9a735222e5ee53510ae66",
-      "source_lines": 11,
-      "reader_sha256": "ccfa261ce561fcaf80255aa8040c328b4469584909a29ce7fbb2aaba505f5851",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "formalization.yaml",
       "source_sha256": "80a8ee227ffc093af277bb2654a34421c36e2572c58fd6a0ab8d8cfac8e89890",
       "source_lines": 181,
