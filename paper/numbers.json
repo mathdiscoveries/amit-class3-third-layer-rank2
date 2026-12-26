@@ -1,0 +1,71 @@
+{
+  "checks": [],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "binary_minimum": {
+      "auxiliary": false,
+      "key": "binary_minimum",
+      "note": "Smallest sum of N(y) over these spaces",
+      "ratio": null,
+      "raw": "45",
+      "tex": "45",
+      "word": "forty-five"
+    },
+    "binary_spaces": {
+      "auxiliary": false,
+      "key": "binary_spaces",
+      "note": "Four-spaces of forms containing the fixed rank-two form",
+      "ratio": null,
+      "raw": "788035",
+      "tex": "788{,}035",
+      "word": "seven hundred eighty-eight thousand thirty-five"
+    },
+    "d16_order": {
+      "auxiliary": false,
+      "key": "d16_order",
+      "note": "Order of D_16",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "d16_pairs": {
+      "auxiliary": false,
+      "key": "d16_pairs",
+      "note": "Commuting pairs in D_16",
+      "ratio": null,
+      "raw": "112",
+      "tex": "112",
+      "word": "one hundred twelve"
+    },
+    "d16_square_order": {
+      "auxiliary": false,
+      "key": "d16_square_order",
+      "note": "Order of D_16 x D_16",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "d16_square_pairs": {
+      "auxiliary": false,
+      "key": "d16_square_pairs",
+      "note": "Commuting pairs in D_16 x D_16",
+      "ratio": null,
+      "raw": "12544",
+      "tex": "12{,}544",
+      "word": "twelve thousand five hundred forty-four"
+    },
+    "dimension_pairs": {
+      "auxiliary": false,
+      "key": "dimension_pairs",
+      "note": "Pairs (t, s) with t >= 3 left in the assembly",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    }
+  }
+}
