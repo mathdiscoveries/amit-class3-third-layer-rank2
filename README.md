@@ -61,3 +61,8 @@ The Lean proofs have no external citation hypotheses.
 ## Disclosure
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion archive: <https://mathdiscoveries.org/results/amit-class3-third-layer-rank2>.
+
+## Prior Work and Antecedents
+
+- Dilpreet Kaur, Harish Kishnani, Amit Kulshrestha, "Word Images and Their Impostors in Finite Nilpotent Groups" ([arXiv:2205.15369](https://arxiv.org/abs/2205.15369)).
+- Matthew Levy, "Word values in finite groups" ([doi:10.25560/23929](https://doi.org/10.25560/23929)).

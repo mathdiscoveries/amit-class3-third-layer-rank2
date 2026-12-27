@@ -138,6 +138,26 @@ sources:
     location: "https://doi.org/10.1109/TIT.1970.1054545"
     relationship: background
     note: "IEEE Transactions on Information Theory 16(6) (1970), 752-759. Classifies the Reed-Muller codewords of weight less than twice the minimum weight. Two lemmas of the written proof (Lemmas N16a and N16b, Section R13.11.5 of the paper's appendix) concern this weight range. Both are proved directly, no novelty is claimed for them, and no Lean theorem has this result as a hypothesis. Abstract read; full text not read."
+  - title: "Word Images and Their Impostors in Finite Nilpotent Groups"
+    authors:
+      - "Dilpreet Kaur"
+      - "Harish Kishnani"
+      - "Amit Kulshrestha"
+    id: "arXiv:2205.15369"
+    type: paper
+    location: "https://arxiv.org/abs/2205.15369"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Word values in finite groups"
+    authors:
+      - "Matthew Levy"
+    id: "doi:10.25560/23929"
+    type: paper
+    location: "https://doi.org/10.25560/23929"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 related_formalizations: []
 
 status:
