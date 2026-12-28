@@ -23,9 +23,9 @@ The two theorems proved here are these.
 A finite nilpotent group is the direct product of its Sylow subgroups, and
 both $N_w(1)$ and $|G|^{k-1}$ are multiplicative over that product. So the two
 theorems together give the main theorem of the paper, in which each Sylow
-subgroup may satisfy either hypothesis. They say nothing about third layers
-that are neither cyclic nor $C_p\times C_p$, and nothing about class four or
-higher.
+subgroup may satisfy either hypothesis. They say nothing about a group with a
+Sylow $p$-subgroup $P$ whose own third layer $[[P,P],P]$ is neither cyclic nor
+$C_p\times C_p$, and nothing about class four or higher.
 
 No human mathematician has yet refereed the proof.
 
@@ -107,7 +107,7 @@ uses are declared where they occur.
 | $\dim W/pW$ | $w_1$ in Part II, $\rho$ in §22 | number of generators of $W$ |
 | $h$ in the rank-two section | h in Part II | $\dim\Gamma(V_1)$, the codimension of $K=\ker\Gamma$ in $V_1$ |
 | not used | h in §§19–22 | exponent of the second invariant factor of $\Gamma_t(V)$ |
-| not used | δ in Part I | 1 if $t<d$, and 0 otherwise |
+| not used | δ in §§21–22 | 1 if $t<d$, and 0 otherwise. In §§11, 17, 26 and 27 the letter δ has other, local meanings |
 | $\nu(y)$ | $p^7$ times the bound (27.2) for $R(y)$ | see section E |
 
 A *unit* row is one in which some exponent $b_i$ or $c_j$ of
@@ -133,7 +133,7 @@ section uses.
 | 18 | $p^rW=0$, $D$ cyclic | 8, 11, 14, 16 |
 | 19 | two sufficient conditions | 8, 11, 12, 14–16 |
 | 20 | $W$ has at most two generators | 8, 11, 14–18 |
-| 21 | a sufficient bound on $m$ | 8, 11–20 |
+| 21 | a sufficient bound on $m$ | 8, 11–19, and an elementary argument from §20.1 |
 | 22 | Theorem C | 8, 11–21 |
 | R13 | absorbable pairs, $D\cong C_p^2$ | 8, 11 |
 | 25.1 | $w_{\mathrm{eff}}=1$ | nothing earlier |
@@ -1466,33 +1466,48 @@ Use s_y = 1, u_y* = 0, k_y = 0. Stars denote scalar coordinates,
 separate from the word's first letters. Choose integer representatives.
 This samples V uniformly since the action coordinates have orders
 p^t and p^h, and K fills each coset. Fix the s_j. With x trivial
-and all k_j zero the equation in E becomes
+and all k_j zero the word has the value
 
-    c(β(y,z)) F(u*) + C(u*),
+    κ = c(F β(y,z)) + C   in E,                                (20.2)
 
-where F = Σ f_i(s_(u_i) u*_(v_i) − s_(v_i) u*_(u_i)) in R,
-and C is the triple sum in D_t. Both are homogeneous linear in u*.
-Indeed each inner pair contributes a determinant and the outer
-evaluation uses only its y coordinate by our choice of z.
+where F = Σ f_i(s_(u_i) u*_(v_i) − s_(v_i) u*_(u_i)) is an integer,
+computed from the chosen representatives, and C is the triple sum
+in D_t. As functions of u* the class of F in R and C are both
+homogeneous linear. Indeed each inner pair contributes a determinant
+and the outer evaluation uses only its y coordinate by our choice of z.
 
 Keep the u* classes modulo p^h admitting representatives with
-F=C=0 modulo p^t. This costs at most p^(2h). For L=(F,C) and
-I=im L ≤ R², the test is L(u*) ∈ p^h I. Its index is
-|I/p^h I| = |I[p^h]| ≤ p^(2h). For each retained class choose such
-representatives before sampling k_j. Changing by p^h multiples of z
-only translates the independent K coordinates.
+F ≡ 0 modulo p^t and C = 0. This costs at most p^(2h). For
+L=(F mod p^t, C) and I=im L ≤ R², the test is L(u*) ∈ p^h I. Its
+index is |I/p^h I| = |I[p^h]| ≤ p^(2h). For each retained class choose
+such representatives before sampling k_j. Changing by p^h multiples
+of z only translates the independent K coordinates.
+
+For these representatives F = p^t F′ with an integer F′, so
+
+    κ = c(p^t F′ β(y,z)) ∈ c(p^t W).                           (20.3)
+
+The value κ need not be zero in E, because c(β(y,z)) can have order
+greater than p^t.
 
 ### 20.4. The residual quadratic
 
 Put J = ann Γ_t(V) in W. It contains p^t W. For k,k′ in K we
 have β(k,k′) ∈ J by Jacobi. Every triple with two K arguments
-therefore vanishes in D_t. The only nonlinear terms on H and the
-K coordinates are f_i c(β(k_(u_i),k_(v_i))). All others are
-homomorphic with zero constant by the preceding two tests.
+therefore vanishes in D_t. Fix a retained class and its
+representatives. On H and the K coordinates the word then equals
 
-Modulo c(J) the equation costs at most |E/c(J)| by taking its
-kernel. On that kernel the remaining equation modulo c(p^t W)
-is quadratic in the cyclic group
+    κ + Λ(x,k) + Σ f_i c(β(k_(u_i),k_(v_i)))   in E,           (20.4)
+
+where Λ is a homomorphism. It collects the power, the x-row and the
+terms with exactly one K argument. The last sum has values in c(J).
+By (20.3) the constant κ lies in c(p^t W), which is contained in c(J).
+So κ vanishes in both quotients E/c(J) and c(J)/c(p^t W).
+
+Modulo c(J) the equation is Λ = 0. It costs at most |E/c(J)| by
+taking its kernel. On that kernel all terms of (20.4) lie in c(J), and
+the equation modulo c(p^t W) is quadratic with zero constant in the
+cyclic group
 
     Q = c(J)/c(p^t W),     |Q| = p^j,     j ≤ min(b,t)−h.
 
@@ -1503,15 +1518,18 @@ p^min(b,t). On that kernel the second evaluation has order p^h
 since it vanishes on the splitting generator β(y,z)/χβ(y,z).
 This gives the bound before taking the image under c.
 
-For clarity, the linear part takes values in c(J) on the projected
-kernel since the quadratic terms already do so. In generator
-coordinates of its abelianization the maps are linear and bilinear
-with zero constant. They factor through multiples of p^j in each
-slot after projection to Q. Thus §8 costs at most p^(2j).
-Now translate v₁ by p^t V. This fills c(p^t W) by (20.1) and the
-unit f₁, preserving the triples and the row. These shifts lie in K
-and preserve the retained classes. Finally an A translation of v₁
-fills p^t D as in §20.2.
+In generator coordinates of the abelianization of the kernel the maps
+in (20.4) are linear and bilinear modulo c(p^t W), with zero constant.
+They factor through the quotient by multiples of p^j in each slot after
+projection to Q. Thus §8 costs at most p^(2j). On the inputs that remain
+the word lies in c(p^t W), and it need not be zero there. Now translate
+v₁ by p^t v with v uniform in V. This adds f₁ c(p^t β(y,v)), which is
+uniform in c(p^t W) by (20.1) and the unit f₁, so the word becomes zero
+in E at cost |c(p^t W)|. These shifts are multiples of p^t, so they
+preserve the triples. They lie in K, so they preserve the retained
+classes. The letter v₁ does not occur in the row, and u₁ = y has no K
+coordinate, so the other terms of (20.4) do not change either. Finally
+an A translation of v₁ fills p^t D as in §20.2.
 
 The costs after fixing the action coordinates through the equation
 in E multiply to at most |E/c(J)| p^(2j) |c(p^t W)| = |E| p^j.
@@ -1524,7 +1542,8 @@ by |H|/|G| proves the required density 1/|G|.
 
 ## 21. A sufficient bound on m
 
-This section uses §§11–19 and is independent of §20.
+This section uses §§8 and 11–19. From §20.1 it takes only the elementary
+argument on a scalar alternating form, not the theorem of §20.
 
 **Theorem.** In the remaining class-three p-group setup of §19.2,
 put δ = 1 if t < d and δ = 0 otherwise. The Amit bound holds if
@@ -2163,7 +2182,8 @@ to kill $R_0(z_s^{(0)}, w_0) = 0$. Varying $z_r = \tau w_0$ (other spares $0$)
 gives $P_3 \equiv 0$ identically and $P_2(0) = \alpha R_0(w_0, z_s^{(0)}) \neq 0$.
 When $\delta = 1$, $P_2(X_1, 0, \dots, 0)$ is affine linear in $X_1$; if $p = 2, \ell = 1$
 and its linear term is nonzero, the three-block term $(1, r, s)$ is nonzero, so
-varying block $1$ with $(z_r^{(0)}, z_s^{(0)})$ gives $P_3 \equiv 0$ and $P_2(X_1^*) \neq 0$
+varying block $1$ instead, with the spares held at the constant values
+$z_r = w_0$ and $z_s = z_s^{(0)}$, gives $P_3 \equiv 0$ and $P_2(X_1^*) \neq 0$
 with $X_1^* \notin K$.
 
 *Case 4: Purely three-block $C_0$ (no two-block components at all).*
@@ -2773,6 +2793,7 @@ This covers all n, including zero. □
 
 ## 26. Intermediate powers with a common factor
 
+Throughout G is a finite p-group of class at most three, A = G′, D = [A,G]
 is elementary abelian of rank t, V = G/A and W = A/D. Use the word and
 pair orientation of §25. Suppose
 
@@ -3665,7 +3686,7 @@ $M_o$ is defined without a basis: a change of basis of $V_0$, $D$ or $\bar{W}$ t
   - The excluded subspaces are of two kinds. Those with $\min d(\chi) \le 1$ are closed by Theorem N8. Those with a common kernel contradict $w_{\mathrm{eff}} = 3$.
   - The $623$ form exactly $5$ orbits under $\operatorname{GL}_2(\mathbb F_2) \times \operatorname{GL}_3(\mathbb F_2)$, $X \to A X B^{-1}$, with sizes $63, 126, 252, 14, 168$. This matches the five Kronecker orbits of §R13.9 Step 2.
 - *Invariance.* The orbit action is a change of basis of $D$ and $\bar{W}$ ($\beta \to B \beta$, $\Gamma(v) \to A \Gamma(v) B^{-1}$). Together with a change of basis of $V_1$, it preserves Jacobi, surjectivity of $\beta$, $K_0$ and the existence of a split. So one representative per orbit, with $\Gamma(e_0), \dots , \Gamma(e_3)$ any basis of it, suffices.
-- *Part 2: enumerate every algebra.* For each representative, $m_o$ is computed as $\dim \operatorname{Jac}(V_0 \oplus \mathbb F_2 e_4) - \dim \operatorname{Jac}(V_0)$ with $\Gamma(e_4) = 0$, using (iii). Then, for each $\kappa \in \{0, \dots , m_o\}$, one proceeds as follows:
+- *Part 2: enumerate every algebra.* For each representative, $m_o$ is computed from the definition of $M_o$, as $12$ minus the rank of its linear conditions on $\operatorname{Hom}(V_0, \bar{W})$. By (iii) it equals $\dim \operatorname{Jac}(V_0 \oplus \mathbb F_2 e_4) - \dim \operatorname{Jac}(V_0)$ with $\Gamma(e_4) = 0$. Then, for each $\kappa \in \{0, \dots , m_o\}$, one proceeds as follows:
   - Enumerate every Jacobi-valid $\beta$ on $\mathbb F_2^{4 + \kappa}$. The unknowns are $\beta(e_i, e_j)$ for $i < j$, so $\beta$ is alternating. Jacobi is imposed on every basis triple $i < j < l$. That is enough because the Jacobiator $\Gamma(c) \beta(a, b) + \Gamma(a) \beta(b, c) + \Gamma(b) \beta(c, a)$ is alternating trilinear for alternating $\beta$.
   - Keep the solutions with $K_0 = 0$ and with $\beta(V, V)$ spanning $\bar{W}$. Spanning is required because $\beta'(V', V') = \beta(V_1, V_1)$ spans $\bar{W}$ by §R13.3.
   - Search all decompositions $V = T \oplus S$ into subspaces with $[[T, T], T] = 0$ and $\dim \operatorname{span} [[S, S], S] \le 1$. At $r = 2$ the second condition says exactly that some $\chi \ne 0$ kills $[[S, S], S]$, that is $c \ge 1$. The span of the image is computed from basis evaluations by trilinearity.
