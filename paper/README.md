@@ -5,7 +5,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/certificates/h4p2.cpp` | Finite computation in Theorem N13 (p = 2, h = 4), Section R13.10 of appendix.md. | Section 10 | not run for this page |
-| `paper/compute.py` | Exact finite checks for the class-three identity-fibre paper. | Section 10 | 6 s |
+| `paper/compute.py` | Exact finite checks for the class-three identity-fibre paper. | Section 10 | 17 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
