@@ -18,7 +18,7 @@ Go to the folder of a program and start it there with `python3`. The programs wi
 They need Python 3 and no other package.
 The programs in C need a C compiler.
 
-These files belong to the edition 2026-12-28-v5 of the paper.
+These files belong to the edition 2026-12-28-v6 of the paper.
 
 ## Checksums
 
