@@ -22,11 +22,11 @@ import Mathlib.Tactic.Ring
 /-!
 # Section 19 at `h = 1`: tail shift on the enlarged subgroup `H`
 
-When a finite `p`-group `G` of nilpotency class at most three has cyclic third layer `D`, a
-divisible `x`-row (`∀ i, p ∣ W.b i`), `2 ≤ t` central digits modulo `D ^ e`, and the `p`-th power
-image `(actionMod h3 e).range ^ p` is cyclic (`h = 1`), Sections 19.2 and 19.4 on the enlarged
-subgroup `H = π_V⁻¹((p ^ r V)[p])` establish `FibreBoundWF G h3 W` whenever
-`p ^ 6 ≤ |W[p ^ r]| * |Ω|`.
+For a finite `p`-group `G` of class at most three with cyclic third layer `D`, take a Smith word
+with first pair exponent `e = p^r u` dividing all pair exponents, `r ≥ 1`, `p ∤ u`,
+`p^(r+1) ∣ W.n` and divisible `x`-row (`∀ i, p ∣ W.b i`). Assume `|D/D^e| = p^t` with `t ≥ 2`
+and cyclic `(actionMod h3 e).range ^ p`. Sections 19.2 and 19.4 on the enlarged subgroup
+`H = π_V⁻¹((p ^ r V)[p])` establish `FibreBoundWF G h3 W` whenever `p ^ 6 ≤ |W[p ^ r]| * |Ω|`.
 
 1. `bezout_sl2`: integral `SL_2(ℤ)` matrix killing `α * p_k + γ * r_k = 0`.
 2. `tailShiftOne_slice_abstract`: opaque-group two-cubic count (`p ^ 6 * N₁.index`) via Shear 1
@@ -1907,8 +1907,7 @@ private theorem tailShiftOne_fixed_y_abstract {p m q t : ℕ} [Fact p.Prime]
   exact hagg.trans (Nat.mul_le_mul_left _ (le_of_eq (Nat.card_congr
     (eRest.subtypeEquiv fun _ => Iff.rfl))))
 
-/-- **Section 19 (`h = 1`) on `H`.** Under cyclic `(actionMod h3 e).range ^ p`, divisible `x`-row,
-`2 ≤ t`, and budget `p ^ 6 ≤ |W[p ^ r]| * |Ω|`, every Smith-form word satisfies `FibreBoundWF`. -/
+/-- **Section 19 (`h = 1`).** Apply the tail shift on the enlarged subgroup `H`. -/
 theorem fibreBoundWF_of_tail_shift_h1 [Finite G] (hP : IsPGroup p G)
     (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}

@@ -729,9 +729,8 @@ theorem poly_coeff_mul_top {F : Type*} [CommRing F] {f g : Polynomial F} {m n : 
       rw [Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hg h2), mul_zero]
   · intro h; exact absurd (Finset.mem_antidiagonal.mpr (rfl : m + n = m + n)) h
 
-/-- **Univariate multiplicity bound (`proj_mult_bound`):**
-when `∃ idx, minor2Sum (lineMat idx) ≠ 0`, every `B ∈ Sl3 p` satisfies
-`#{idx : B ∈ Oproj (lineMat idx)} * k(B) ≤ 6`. -/
+/-- **Univariate multiplicity bound.** Use the nonzero minor sum in a regular elliptic
+pencil to control the contribution of each projective orbit. -/
 theorem proj_mult_bound_of_q_ne_zero (hp5 : 5 ≤ p)
     {M₁ M₂ : Matrix (Fin 3) (Fin 3) (ZMod p)}
     (hell : ∀ s t : ZMod p, ¬(s = 0 ∧ t = 0) → IsRegElliptic (s • M₁ + t • M₂))

@@ -2206,8 +2206,8 @@ theorem card_Lspace_le_p_mul_surj_of_tI_one {p : ℕ} [Fact p.Prime] {G : Type*}
     nlinarith
   exact Nat.le_of_mul_le_mul_left (by rw [sq] at hmul; linarith) hp.pos
 
-/-- Helper for `p = 2, tI = 2`: if `χa + χb = χc` and two radicals `Ra, Rb` have codimension `2`,
-their triple union covers at most half of `L`. -/
+/-- Bound the union of three radicals in the binary alternating case using codimensions
+`2`, `2` and at least `2` for `χa`, `χb` and `χc = χa + χb`, respectively. -/
 private theorem binary_two_codim2_union_le {L : Type*} [AddCommGroup L] [Module (ZMod 2) L]
     [Finite L] (B : L →ₗ[ZMod 2] L →ₗ[ZMod 2] (ZMod 2 × ZMod 2)) (hself : ∀ u, B u u = 0)
     (χa χb χc : (ZMod 2 × ZMod 2) →ₗ[ZMod 2] ZMod 2) (hsum : χa + χb = χc)

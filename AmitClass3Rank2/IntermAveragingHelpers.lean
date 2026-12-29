@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Branch 3, §§27.4–27.5 helpers: binary `3 × 3` rank bounds and dual-subspace bases
+# Branch 3, appendix §27.4 helpers: binary `3 × 3` rank bounds and dual-subspace bases
 
 Pure finite-field linear algebra helpers shared by the three- and four-forms averaging proofs:
 

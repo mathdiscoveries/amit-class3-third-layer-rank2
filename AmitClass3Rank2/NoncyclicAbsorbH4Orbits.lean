@@ -37,7 +37,9 @@ The route works with `S` directly. Write `R_d φ = (x ↦ φ x • d)` for the r
   `irred`.
 * Case B1: not A, but some `d ≠ 0` and `w ≠ 0` have `R_d φ ∈ S` for all `φ` with `φ w = 0`;
   this gives `l1m1`.
-* Case B2: neither; evaluation at a common kernel vector maps `S` onto `𝔽_p²`, giving `l2`.
+* Case B2: neither. Choose independent `ψ₀, ψ₁` with `R_{dᵢ} ψᵢ ∈ S` for the two coordinate
+  vectors `dᵢ`. Evaluation at a nonzero vector in `ker ψ₀ ∩ ker ψ₁` maps `S` onto `𝔽_p²`, giving
+  `l2`.
 -/
 
 public section

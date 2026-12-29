@@ -14,15 +14,20 @@ import Mathlib.Tactic.Ring
 /-!
 # The counts of Section 17 for a fixed first letter
 
-The slice value is `pw x * β x l * T l l l * c l l`, where `x` runs over a group `X`, the letters
-`l = a * μ u * ω w` run over a coset, and `T` has values in a subgroup `D₁ ≤ E` of order `p`.
-For `l = (v₀, …, v_{m-1})` the point `a` carries the first letter `y = v₀`, the map `ω` fills the
+Let `X`, `U`, `M` be finite abelian `p`-groups, `L` an abelian group and `E` a finite abelian
+group with `D₁ ≤ E` of order `p`. For `l = a * μ u * ω w`, the slice value is
+`pw x * β x l * T l l l * c l l`. Here `μ`, `ω`, `pw` are homomorphisms, `β`, `c` are pairings
+and `T` is trilinear into `D₁`. Both counts assume `T a a a = 1` and, for all inputs,
+`β x (ω w) = c (ω w) l = c l a = 1`. The first also requires `c l (μ u) = 1` for all `l, u`.
+In the Smith application `a` carries the first letter `y = v₀`, the map `ω` fills the
 second entries `v_{2k+1}` of the Smith pairs, and `μ` fills the remaining letters.
 
 1. `card_slice_all_ge`: for every first letter the equation has density at least
    `1 / (p ^ 6 * [E : D₁])`.
-2. `card_slice_onto_ge`: if the pairing with the first letter maps onto `E ⧸ D₁ E ^ p`, the density
-   is at least `1 / (p ^ 2 * |E| * |E ⧸ D₁ E ^ p|)`.
+2. `card_slice_onto_ge` gives density at least `1 / (p ^ 2 * |E| * |E ⧸ D₁ E ^ p|)` if for every
+   `e : E` some `g : M` satisfies `c a (ω g) ^ p = e ^ p` and `c (μ u) (ω g) = 1` for all `u`.
+   In `card_letters_onto_ge`, with `E` a `p`-group, `q > 0` and `f 0 = 1`, surjectivity of the
+   first-letter pairing modulo `D₁ E ^ p` supplies these shifts.
 3. `card_letters_all_ge`, `card_letters_onto_ge`: the same for the letters `Fin m → V`.
 4. `card_letters_density`: counts over the first letter and the two blocks give counts over all
    letters.
@@ -157,8 +162,10 @@ theorem card_slice_all_ge :
   exact Nat.card_congr (Equiv.subtypeEquivRight fun z => by rw [hval z])
 
 include hX hU hM hD₁ hβ hc₁ hc₃ hT in
-/-- **First letters that pair onto `E ⧸ D₁ E ^ p`.** The whole equation is solved as one system
-which is quadratic modulo `D₁`; the `p`-th powers are filled by translating `w`. -/
+/-- Count solutions modulo `E ^ p` using `card_joint_ge`. Equations of degree at most two test
+membership of the slice value in `D₁ E ^ p`. If `D₁ ≰ E ^ p`, one additional equation of degree
+at most three tests the remaining coordinate. Then translate `w` by `g ^ p` to fill `E ^ p`,
+using `c (μ u) (ω g) = 1` to eliminate the mixed terms. -/
 theorem card_slice_onto_ge
     (hshift : ∀ e : E, ∃ g : M, c a (ω g) ^ p = e ^ p ∧ ∀ u, c (μ u) (ω g) = 1) :
     Nat.card (U × (X × M)) ≤

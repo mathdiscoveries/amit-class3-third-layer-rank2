@@ -31,8 +31,10 @@ This file supplies the three independent building blocks used by `RankTwoW`:
 2. `card_zeros_of_quad_and_shift` (§20.4): abstract three-step density bound modulo `cJ`,
    modulo `cWt` (quadratic lift in the cyclic quotient `Q = cJ / cWt` of order `p ^ j`), and
    exact filling of `cWt` by a shift subgroup.
-3. `rankTwoW_unit_row` (§20.2): full proof of `FibreBoundWF` when `|W / W ^ p| = p ^ 2`,
-   `|W[p ^ r]| ≥ p ^ 3`, and at least one linear `x`-row coefficient `W.b i` is prime to `p`.
+3. `rankTwoW_unit_row` (§20.2) proves `FibreBoundWF` for finite `p`-groups of class at most three
+   with cyclic `D`. Take a Smith word whose first pair exponent `e = p^r u` divides all pair
+   exponents, with `p ∤ u`, `p^(r+1) ∣ W.n` and `|D/D^e| = p^t` for `t ≥ 1`. The tests are
+   `|W/W^p| = p²`, `|W[p^r]| ≥ p³` and some `W.b i` prime to `p`.
 -/
 
 public section

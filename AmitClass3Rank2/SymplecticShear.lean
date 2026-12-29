@@ -25,16 +25,19 @@ import Mathlib.Tactic.Ring
 This module formalizes the Nielsen-move infrastructure of Section 22.2 (item 4) and Section 22.3:
 1. `nakayama_cyclic_surj`: if `M` is a finite cyclic `p`-group, `φ₁ : A →* M` is surjective, and
    `φ₂ : A →* M` lands in `M ^ p`, then `φ₁ * φ₂` is surjective.
-2. `SympStep` and `SympMove`: elementary pair transvections (`trPairL`, `trPairR`) and integral
+2. Lists of `SympStep` values combine pair transvections (`trPairL`, `trPairR`) and integral
    symplectic shears (`shear i j η` with `|A| ∣ diag i * η - diag j`), together with their
    bijective action `moveActG` on `Fin m → G`, integral matrix `moveMat`, induced abelian action
    `matActV`, exact `A`-shift formula `eval_moveActG_update_mul`, and exact `pairProd` invariance
    modulo `D ^ e`.
-3. `fibreBoundWF_of_move_oneDigit_poly` and `fibreBoundWF_of_move_commutator_poly`: Nakayama
-   `A`-shift slice lifting for any moved Smith-form word on `H = oneDigitH G p (p ^ r)` (divisible
-   `x`-row) or `H = commutator G` (arbitrary `x`-row).
-4. `sl2MoveOfZMod` and `sl2AllPairsMove`: lifting arbitrary `SL₂(ZMod p)` pair orientations into
-   `SympMove` via elementary transvections.
+3. In a finite `p`-group of class at most three, `fibreBoundWF_of_move_oneDigitH` and
+   `fibreBoundWF_of_move_commutator` lift moved slice counts under their respective shift,
+   good-letter and density hypotheses. Both take a Smith word with first pair exponent `e`
+   dividing all pair exponents, `p^r ∣ e` and `p^(r+1) ∣ W.n`. The first uses
+   `oneDigitH G p (p ^ r)` with cyclic `D` and a divisible row. The second uses `commutator G`
+   and allows arbitrary rows.
+4. `exists_sl2Move_pair` and `exists_sl2Move_all_pairs` lift `SL₂(ZMod p)` orientations via lists
+   of elementary transvections.
 -/
 
 public section
@@ -935,7 +938,7 @@ theorem stepMat_symp {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {E_ex
       · simp only [hru, hrj, ↓reduceIte, ite_self, mul_zero, add_zero, sub_self]
         exact dvd_zero _
 
-/-- Every composite `SympMove` preserves `Ω` modulo `E_exp`. -/
+/-- Every list of `SympStep` values preserves `Ω` modulo `E_exp`. -/
 theorem moveMat_symp {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {E_exp : ℤ}
     (L : List (SympStep hq diag E_exp)) (r l : Fin m) :
     E_exp ∣ ((moveMat L).transpose * sympForm hq diag * moveMat L) r l - sympForm hq diag r l := by
@@ -1488,10 +1491,8 @@ theorem movedRow_dvd {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {E_ex
   Finset.dvd_sum fun i _ => dvd_mul_of_dvd_left (hb i) _
 
 /-- **Moved slice lifting with Nakayama `A`-shift.**
-For any `SympMove L`, intermediate subgroup `H`, and good first-endpoint predicate `good` whose
-shifted `A`-map `a ↦ ⁅y₀, a⁆ ^ e * ⁅x, a⁆ ^ (movedRow W.b L 1)` surjects onto `D ^ e`, a
-`slicePoly` density bound `1 / C` on `(H ⧸ [H, H]) × V ^ m` with `C * |D ^ e| ≤ |H|` implies
-`FibreBoundWF G h3 W`. -/
+Use the list `L` of symplectic steps to transfer the count on the intermediate subgroup `H`
+back to the original Smith word. -/
 theorem fibreBoundWF_of_move_slice_poly {G : Type*} [Group G] [Finite G]
     (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G) (e : ℤ) (H : Subgroup G)
     {p N m q : ℕ} {hq : 2 * q ≤ m} {W : WordForm m} {diag : Fin q → ℤ}
@@ -1963,11 +1964,11 @@ theorem fibreBoundWF_of_move_commutator {p : ℕ} [Fact p.Prime] {G : Type*} [Gr
       (mem_endpointPower h3).mpr ⟨rightBracketHom h3 y0 a, by
         rw [map_zpow, Subgroup.coe_zpow]⟩, rfl⟩
 
-/-! ### 6. Lifting `SL₂(ZMod p)` pair orientations into `SympMove` -/
+/-! ### 6. Lifting `SL₂(ZMod p)` pair orientations to lists of `SympStep` values -/
 
 /-- Lift a single `SL₂(ZMod p)` matrix `[[a, b], [c, d]]` (`a * d - b * c = 1`) on pair block `k`
-into a `SympMove` whose matrix mod `p` agrees with `[[a, b], [c, d]]` on `(2k, 2k+1)` and is
-the identity on all other coordinates. -/
+to a list of `SympStep` values whose matrix mod `p` agrees with `[[a, b], [c, d]]` on `(2k, 2k+1)`
+and is the identity on all other coordinates. -/
 theorem exists_sl2Move_pair {p : ℕ} [Fact p.Prime] {m q : ℕ} {hq : 2 * q ≤ m}
     {diag : Fin q → ℤ} {E_exp : ℤ} (k : Fin q) (a b c d : ZMod p) (hdet : a * d - b * c = 1) :
     ∃ L : List (SympStep hq diag E_exp),
@@ -2101,7 +2102,7 @@ theorem exists_sl2Move_pair {p : ℕ} [Fact p.Prime] {m q : ℕ} {hq : 2 * q ≤
         _ = d := by rw [← mul_assoc, inv_mul_cancel₀ ha, one_mul]
     exact ⟨_, by simpa [h21, h12, h22] using h1⟩
 
-/-- Lift simultaneous `SL₂(ZMod p)` orientations on all `q` pairs into a single `SympMove`. -/
+/-- Lift simultaneous `SL₂(ZMod p)` orientations on all `q` pairs to a single list of `SympStep` values. -/
 theorem exists_sl2Move_all_pairs {p : ℕ} [Fact p.Prime] {m q : ℕ} {hq : 2 * q ≤ m}
     {diag : Fin q → ℤ} {E_exp : ℤ}
     (a b c d : Fin q → ZMod p) (hdet : ∀ k : Fin q, a k * d k - b k * c k = 1) :

@@ -293,7 +293,8 @@ private theorem extend_char_one_step {A : Type*} [CommGroup A] {N : ℕ} (hN : 0
   change φ hx * (ofAdd r) ^ tx = φ h
   rw [hwd hx h tx 0 heq, zpow_zero, mul_one]
 
-/-- Extend any `φ : H →* Multiplicative (ZMod N)` to all of a finite abelian group `A`. -/
+/-- If `0 < N` and `a ^ N = 1` for every `a : A`, extend any `φ : H →* Multiplicative (ZMod N)`
+to the finite abelian group `A`. -/
 private theorem extend_char_to_top {A : Type*} [CommGroup A] [Finite A] {N : ℕ} (hN : 0 < N)
     (hN_exp : ∀ a : A, a ^ N = 1) (H : Subgroup A)
     (φ : H →* Multiplicative (ZMod N)) :

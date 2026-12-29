@@ -36,7 +36,7 @@ diagonal `diag`, and every pair exponent `diag k` annihilates `W` (i.e., `a ^ di
 3. `centralPairs_h2`: binary polarization (`p = 2`) from `closure_bracketAV`, `tripleV_self`, and
    `tripleV_jacobi`.
 4. `fibreBoundWF_of_central_pairs`: full Section 18 theorem dispatching absorbed pairs (§11),
-   cyclic action (§15), one central digit (§17), `m_W ≥ 4` (§18.1), and `m_W = 3, d = 2, ℓ = 1`
+   cyclic action (§16), one central digit (§17), `m_W ≥ 4` (§18.1), and `m_W = 3, d = 2, ℓ = 1`
    (§18.2).
 -/
 
@@ -1276,7 +1276,7 @@ theorem fibreBoundWF_of_central_pairs (hcyc : IsCyclic (thirdLayer (⊤ : Subgro
   have hpe : (p : ℤ) ∣ e := dvd_trans (Int.ofNat_dvd.mpr (dvd_pow_self p (by omega))) ⟨u, he_fac'⟩
   have hpn : (p : ℤ) ∣ W.n :=
     dvd_trans (Int.ofNat_dvd.mpr (dvd_pow_self p (Nat.succ_ne_zero r))) hpr1_n
-  -- Cyclic action (§15)
+  -- Cyclic action (§16)
   by_cases hact : IsCyclic (actionMod h3 e).range
   · exact fibreBoundWF_of_cyclic_action h3 hP hcyc hsmith hq_pos hpn hpe hact
   -- `endpointPower h3 e = ⊥`, so `|(thirdLayerMod h3 e).range| = |D| = p ^ d`

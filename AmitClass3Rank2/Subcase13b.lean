@@ -29,9 +29,9 @@ Closes the final subcase of the unit `x`-row regime (`p = 3`, `¬ 3 ∣ W.b 0`, 
 1. `card_KW_eq_nine_mul_of_affine_shift`: double-counting lemma on `K_W(X)` for an affine-linear
    `ZMod 9` shift with unit slope (no `s ^ 9 = 1` requirement).
 2. `card_slicePoly_subcase13b_t2_a1`: abstract opaque counting engine at `p = 3, t = 2, a = 1`,
-   partitioning `{X | X 0 ∉ K}` into `E₁ = {I(X) = ⊤}` (paired via `X 0 ↦ (X 0)⁻¹` and an
-   affine-linear `ZMod 9` cube-partner shift) and `E₂ ∩ {C₀ = 0}` (Nakayama `3 * K_W.index ≤
-   D_t.index` + `card_KW_zeros_of_propVal_eq_pred`).
+   counting two disjoint subsets of `{X | X 0 ∉ K}`. `E₁` has full pair image and uses inversion
+   and a cube-partner shift. `E₂` has proper pair image and `C₀ = 0` and uses
+   `card_KW_zeros_of_propVal_eq_pred`. Together they contain at least `1/81` of all `X`.
 3. `fibreBoundWF_of_subcase13b_t2_a1`: group-level lift on the unmoved word (`L = []`,
    `H = commutator G`).
 4. `cyclicUnitRow_subcase13b`: combines `t ≥ 3`, `t = 2, a ∈ {0, 2}`, and `t = 2, a = 1`.
@@ -160,7 +160,8 @@ theorem cubicEval_mul_cube_pow_zmod9 {m : ℕ} {V : Type*} [CommGroup V]
   rfl
 
 /-- **Abstract opaque counting engine for Subcase 1.3b at `p = 3, t = 2, a = 1`:**
-Yields total slice density `3 ^ 8 * D_t.index` over `{s | s.2 0 ∉ kerLast ht1 T}`. -/
+At least `1 / (3 ^ 8 * D_t.index)` of all inputs solve the slice equation and have first letter
+outside `kerLast ht1 T`. -/
 theorem card_slicePoly_subcase13b_t2_a1 {m q : ℕ} {X_ab V E : Type*}
     [CommGroup X_ab] [CommGroup V] [CommGroup E] [Finite X_ab] [Finite V] [Finite E]
     (hX_P : IsPGroup 3 X_ab) (hV_P : IsPGroup 3 V) (hE_P : IsPGroup 3 E)
@@ -593,7 +594,8 @@ include hP h3
 
 /-- **Subcase 1.3b at `p = 3, t = 2, a = 1`:**
 Handles the sole remaining cell (`p = 3, t = 2`, `PropDivisible T hq c₀ 1`) directly on the
-unmoved word (`L = []`) with `H = commutator G` and density `3 ^ 8 * D_t.index`. -/
+unmoved word (`L = []`) with `H = commutator G` using the slice density lower bound
+`1 / (3 ^ 8 * D_t.index)`. -/
 theorem fibreBoundWF_of_subcase13b_t2_a1 (hp3 : p = 3)
     (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
@@ -825,8 +827,7 @@ theorem fibreBoundWF_of_subcase13b_t2_a1 (hp3 : p = 3)
             commutator G ⧸ derivedThirdLayer G).ker := Nat.mul_le_mul_left _ h36
 
 /-- **Full Section 22.1, Subcase 1.3b:**
-When `¬ p ∣ W.b 0`, `∀ i ≠ 0, p ∣ W.b i`, `T₁` is totally alternating mod `p`,
-`[A₀, G] ≤ D ^ p`, and `2 ≤ t ≤ r`, `FibreBoundWF G h3 W` holds. -/
+Combine the proportional counts on the commutator subgroup for the different orbit minima. -/
 theorem cyclicUnitRow_subcase13b (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
     (hsmith : IsSmithForm W q hq diag) (hq_pos : 0 < q)

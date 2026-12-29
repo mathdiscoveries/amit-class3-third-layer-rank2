@@ -11,7 +11,7 @@ public import AmitClass3Rank2.IntermAveragingT4
 public import AmitClass3Rank2.IntermParams
 
 /-!
-# Branch 3, §§27.4–27.5: Averaging lemmas for `betaPlus` (`t = 3` and `t = 4, s = 5`)
+# Branch 3, appendix §27.4: Averaging lemmas for `betaPlus` (`t = 3` and `t = 4, s = 5`)
 
 Public entry point re-exporting `validWeight`, `avg_three_forms`, and `avg_four_forms_five`, and
 specializing them directly to the intermediate-layer pairing `betaPlus p h3 r : Lspace →ₗ Lspace →ₗ

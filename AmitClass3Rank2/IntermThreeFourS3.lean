@@ -34,8 +34,8 @@ Shared infrastructure for §27.3 (`IntermThreeFourS3`, `IntermThreeFourS4`, `Int
 * Uniform-shift double counting (`card_pred_mul_shift`) for `nA` and `nA + pJ̃`;
 * `nAHomE`, `nAInE`, `YQuot = E ⧸ (D + nA)`, `DPrime = (D + nA) ⧸ nA`;
 * Burnside free cover surjection `burnsideCoverHom` and integer-matrix basis preservation;
-* Elementary-abelian polynomial system density helpers (`card_zeros_elem_poly_deg1_deg2`,
-  `card_zeros_elem_poly_uniform`);
+* Elementary-abelian polynomial system density helpers (`card_zeros_elem_poly_one_distinguished`,
+  `card_zeros_elem_poly_uniform`).
 * Complete proof of `fibreBoundWF_interm_s3_t3_m3` (`s = 3, t = 3, m = 3`, divisible `x`-row).
 -/
 
@@ -174,7 +174,8 @@ theorem commutator_le_HSub' (p : ℕ) {G : Type*} [Group G] (r : ℕ) :
   have h1 : QuotientGroup.mk' (commutator G) a = 1 := (QuotientGroup.eq_one_iff a).mpr ha
   exact ⟨⟨1, by rw [one_pow, h1]⟩, by rw [h1, one_pow]⟩
 
-/-- Embedding `A = [G, G] →* Hab p G r` induced by `commutator G ≤ HSub p G r`. -/
+/-- Homomorphism `A = [G, G] →* Hab p G r` induced by inclusion in `H` followed by
+abelianization. -/
 @[expose] def aToHab (p : ℕ) {G : Type*} [Group G] (r : ℕ) :
     commutator G →* Hab p G r :=
   (habMk p r).comp (Subgroup.inclusion (commutator_le_HSub' p r))

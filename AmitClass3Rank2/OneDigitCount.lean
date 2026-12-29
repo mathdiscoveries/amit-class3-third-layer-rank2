@@ -114,10 +114,12 @@ theorem exists_separating_family {p : ℕ} [Fact p.Prime] {Q : Type*} [CommGroup
 
 /-! ### 3. Two cubic equations in a row -/
 
-/-- **Two cubic equations.** For fixed first letters `u`, let the equation be `h u n * t (u, n) = 1`
-with `h u` a homomorphism into `E` and `t` a cubic map into a subgroup `D₁` of order `p`. Asking for
-`t (u, 1) = 1` costs `p ^ 3`, the kernel of `h u` modulo `D₁` costs the index of `D₁`, and the
-remaining cubic equation on that kernel costs another `p ^ 3`. -/
+/-- **Two cubic equations.** Let `U, N` be finite abelian `p`-groups and `E` a finite abelian
+group. For each `u`, let `h u` be a homomorphism from `N` to `E`. Embed `D₁ ≤ E` in the
+additive prime field via `κ`. Assume `t (1, 1) = 1` and degree at most three after applying `κ`
+both for `u ↦ t (u, 1)` and for `n ↦ t (u, n)` at each fixed `u`. First impose `t (u, 1) = 1`,
+then restrict to the kernel of `h u` modulo `D₁` and solve `h u n * t (u, n) = 1`. The costs
+are at most `p ^ 3`, `[E : D₁]` and `p ^ 3`, respectively. -/
 theorem card_two_cubic_ge {p : ℕ} [Fact p.Prime] {U N E : Type*} [CommGroup U] [CommGroup N]
     [CommGroup E] [Finite U] [Finite N] [Finite E] (hU : IsPGroup p U) (hN : IsPGroup p N)
     (D₁ : Subgroup E) (κ : D₁ →* Multiplicative (ZMod p)) (hκ : Function.Injective κ)
@@ -204,8 +206,10 @@ theorem card_pow_values_le {p : ℕ} {Z E : Type*} [CommGroup Z] [CommGroup E] [
   rw [h1] at h2
   exact Subtype.ext (mul_right_cancel h2)
 
-/-- **One joint system.** Let `D₁ ≤ E` have order `p`, let `F : Z → E` be quadratic modulo `D₁` and
-cubic modulo `p`-th powers, with `F 1 = 1`, and let translations of `Z` change `F` by arbitrary
+/-- **One joint system.** Let `D₁ ≤ E` have order `p` and let `F : Z → E` satisfy `F 1 = 1`.
+For each character `χ : E →* Multiplicative (ZMod p)`, assume that `z ↦ toAdd (χ (F z))` has
+degree at most three, and at most two when `χ` is trivial on `D₁`. Every such character kills
+`E ^ p`, so the quadratic tests work modulo `D₁ E ^ p`. Let translations of `Z` change `F` by arbitrary
 `p`-th powers. Then `F z = 1` has density at least `1 / (p ^ 2 * |E| * |E ⧸ D₁ E ^ p|)`. -/
 theorem card_joint_ge {p : ℕ} [Fact p.Prime] {Z E : Type*} [CommGroup Z] [CommGroup E] [Finite Z]
     [Finite E] (hZ : IsPGroup p Z) (D₁ : Subgroup E) (hD₁ : Nat.card D₁ = p) (F : Z → E)

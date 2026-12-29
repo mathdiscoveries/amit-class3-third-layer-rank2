@@ -26,7 +26,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
 /-!
-# Case `h = 3` of Eq. (13.1): eigenvector splits and Proposition N8c
+# Case `h = 3` of Eq. (R13.1) of the appendix: eigenvector splits and Proposition N8c
 
 For `conjRank = 3` choose `e : Fin 3 → V` spanning a complement of `K = ker Γ`
 (`exists_compl_ker_of_finrank_range`).  When `β(V, K) = 0`, `W` is spanned by
@@ -35,8 +35,8 @@ For `conjRank = 3` choose `e : Fin 3 → V` spanning a complement of `K = ker Γ
 
 * `partialSplit_of_eigen`: if some `χ ≠ 0` has an eigenvector `n ≠ 0` of its pencil matrix,
   then `PartialSplit alg 1` (`T₀ = 𝔽_p e_i`, `S₀ = ker(n) ⊕ K`), for every prime `p`;
-* `exists_pencil_eigen_three`: over `𝔽₃` every pencil of trace-free `3 × 3` matrices has a
-  nonzero member with an eigenvector (Proposition N8c);
+* `exists_pencil_eigen_three` (Proposition N8c). For trace-free `3 × 3` matrices `A,B` over `𝔽₃`,
+  some `(a,b) ≠ (0,0)` gives a matrix `aA + bB` with an eigenvector over `𝔽₃`.
 * `partialSplit_of_conjRank_three_p3`: hence `PartialSplit alg 1` when `p = 3`,
   `conjRank = 3` and `β(V, K) = 0`.
 -/
@@ -251,8 +251,8 @@ theorem exists_eigen_of_minor2Sum (M : Matrix (Fin 3) (Fin 3) (ZMod 3)) (htr : M
   rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_eq_zero] at hMn
   exact hMn
 
-/-- **N8c (matrix form).** Any pencil `⟨A, B⟩` of trace-free `3 × 3` matrices over `𝔽₃` has a
-nonzero member with an eigenvector in `𝔽₃³`. -/
+/-- **N8c (matrix form).** The nonvanishing requirement concerns the coefficient pair
+`(a,b)`. The combination `aA + bB` may be the zero matrix. -/
 theorem exists_pencil_eigen_three (A B : Matrix (Fin 3) (Fin 3) (ZMod 3))
     (hA : A.trace = 0) (hB : B.trace = 0) :
     ∃ a b : ZMod 3, ¬ (a = 0 ∧ b = 0) ∧ ∃ n ≠ 0, ∃ μ : ZMod 3, (a • A + b • B) *ᵥ n = μ • n := by

@@ -151,8 +151,8 @@ theorem isHomogeneous_two_of_totalDegree_le_two {N : ℕ} {R : Type*} [CommRing 
       rw [← Finsupp.degree_eq_weight_one]
       omega
 
-/-- The zero set of a degree-≤-2 polynomial over `ZMod p` whose zeros are all singular,
-as a `ZMod p` subspace. -/
+/-- The zero subspace of a degree-at-most-two polynomial over `ZMod p` vanishing at the origin
+and singular at every zero. -/
 def quadZeroSubspace {N p : ℕ} [Fact p.Prime] (F : MvPolynomial (Fin N) (ZMod p))
     (hdeg : F.totalDegree ≤ 2) (h0 : eval (0 : Fin N → ZMod p) F = 0)
     (hsing : ∀ x : Fin N → ZMod p, eval x F = 0 → ∀ i, eval x (pderiv i F) = 0) :
@@ -1132,8 +1132,8 @@ theorem card_zeros_cubic_div_one_ge (p : ℕ) [Fact p.Prime] {N : ℕ} :
 
 /-! ### 3. Sections 21.3 / 22.4 `a`-step singular quadratic division loop -/
 
-/-- Monomials supported solely on axis `0` have coefficients divisible by `m` under a linear
-change of coordinates whose `0`-th column is `e₀`. -/
+/-- A linear change of coordinates with first column `e₀` preserves divisibility by `m` of all
+pure axis-`0` coefficients. -/
 private theorem coeff_axis0_bind₁_linear {N : ℕ} (hN : 1 ≤ N) (m : ℤ)
     (A : Matrix (Fin N) (Fin N) ℤ)
     (hcol0 : ∀ i : Fin N, A i ⟨0, hN⟩ = if i = ⟨0, hN⟩ then 1 else 0)

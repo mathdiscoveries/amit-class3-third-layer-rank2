@@ -22,7 +22,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Branch 3, §27.5 (odd primes): Four-forms averaging (`s = 5`, `t = 4`, `4 ≤ m`, `p ≥ 3`)
+# Branch 3, appendix §27.4 (odd primes): Four-forms averaging (`s = 5`, `t = 4`, `4 ≤ m`, `p ≥ 3`)
 
 Proves `avg_four_forms_five_odd`, covering the rank-2 form branch of the four-forms averaging lemma
 for every odd prime `p ≥ 3`, split by the restriction rank `r₀ ∈ {0, 1, ≥ 2}` on

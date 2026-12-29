@@ -35,7 +35,7 @@ lifting (`SymplecticShear`) into a unified counting engine over both `H = oneDig
 
 1. Coordinate polynomial axis-`0` vanishing for `linPoly`/`quadPoly`, plus 1-step Hensel lifting
    for affine-linear mod-`p` polynomials (`t = 2, a = 0` with `1 ≤ contentR T`).
-2. `splitVecEquiv`, `K_W(X)`, and `exists_B_poly_on_KW`: coordinate construction of `B_poly`
+2. `splitSliceEquiv`, `wKerHom` and `exists_B_poly_on_KW` give coordinates and a polynomial `B_poly`
    (degree `≤ 2`, vanishing coefficientwise on axis `0`) on the `p ^ r W`-kernel `K_W(X)`.
 3. Fixed-`X` density bounds for all four regimes (`a = t`, `a = t - 1`, `0 ≤ a ≤ t - 2`, and
    `t = 2, a = 0` with `1 ≤ contentR T`) and `X`-selection via `PolyMap.card_zeros_system_ne_ge`.
@@ -744,7 +744,8 @@ theorem assembleVec_mul (hq : 2 * q ≤ m) (X₁ X₂ v₁ v₂ : Fin q → V)
       have hrs : r = spareIdx hq s := Fin.ext (by dsimp [spareIdx, s]; omega)
       rw [hrs, assembleVec_spareIdx])
 
-/-- Homomorphism embedding `(x, v, z) ↦ assembleVec hq 1 v z` (zeros on all `pairU` slots). -/
+/-- The homomorphism `(x, v, z) ↦ assembleVec hq 1 v z` discards `x` and sets the `pairU` slots
+to `1`. -/
 @[expose] def vecOfY (hq : 2 * q ≤ m) :
     (X_ab × (Fin q → V) × (Fin (m - 2 * q) → V)) →* (Fin m → V) where
   toFun Y := assembleVec hq (1 : Fin q → V) Y.2.1 Y.2.2
@@ -857,8 +858,9 @@ theorem exists_surjective_genHom_with_axis0 {K : Type*} [CommGroup K] [Finite K]
   exact hz₀
 
 /-- **Core coordinate `B_poly` construction on `K_W(X)`:**
-Given any fixed `X`, base spare vector `z₀`, shift `(r₀, dir, τ₀)` with `S_X ∈ K_W(X)` supported on
-`r₀` (`S_X.1 = 1`), and any `genHom` with `g ⟨0, hN⟩ = S_X`, builds `B_poly` of degree `≤ 2`
+For fixed `X` and `z₀`, take a partner shift in direction `X i₀` or a spare shift with `z₀ s₀ = 1`.
+Given the corresponding `S_X ∈ K_W(X)` with `S_X.1.1 = 1` and the list `g` below with
+`g ⟨0, hN⟩ = S_X`, the theorem builds `B_poly` of degree `≤ 2`
 vanishing coefficientwise on axis `0` (and with `d 0 ≥ 2 → coeff d = 0`) that evaluates to the
 `h_pair + linD + b0Eval` part of `slicePoly` at the shifted point `Y₀ * S_X ^ τ₀ * Y`. -/
 theorem exists_B_poly_on_KW [Fact p.Prime] {hq : 2 * q ≤ m}
@@ -1482,7 +1484,7 @@ theorem card_KW_zeros_of_linear_tau [Fact p.Prime] [Finite X_ab] [Finite V] [Fin
       (isPGroup_prod_aux (isPGroup_fun_aux hV_P) (isPGroup_fun_aux hV_P))).to_subgroup K
   let τ₀ : ℤ := ((-p₁ * p₂⁻¹ : ZMod p).val : ℤ)
   let w₀' : Fin m → V := fun r => basePropVec hq X z₀ r * (if r = r₀ then dir else 1) ^ τ₀
-  -- Build `S_X ∈ K` with `S_X.1 = 1` and `vecOfY S_X = if r = r₀ then dir else 1`.
+  -- Build `S_X ∈ K` with `S_X.1.1 = 1` and `vecOfY hq S_X.1 = fun r => if r = r₀ then dir else 1`.
   have hex_SX : ∃ S_X : K, S_X.1.1 = 1 ∧ vecOfY hq S_X.1 = fun r => if r = r₀ then dir else 1 := by
     rcases hshift_kind with ⟨i₀, rfl, rfl⟩ | ⟨s₀, rfl, _⟩
     · refine ⟨⟨(1, Pi.mulSingle (M := fun _ => V) i₀ (X i₀), 1), ?_⟩, rfl, ?_⟩
@@ -2060,8 +2062,8 @@ theorem card_good_X_of_witness [Fact p.Prime] [Finite V] (hV_P : IsPGroup p V)
         (fun a b h => by cases a; cases b; simp only [Subtype.mk.injEq] at h ⊢; exact h)
 
 omit [CommGroup X_ab] [CommGroup V] in
-/-- Combine `X`-selection density `C_X` and fixed-`X` fiber density `C_fib * D_t.index` into a
-total density bound on `X_ab × (Fin m → V)`. -/
+/-- Combine selection cost `C_X` and fixed-`X` fibre cost `C_fib` to get total cost `C_X * C_fib`
+on `X_ab × (Fin m → V)`. -/
 theorem card_slicePoly_of_X_and_fiber [Finite X_ab] [Finite V] {hq : 2 * q ≤ m}
     (hq_pos : 0 < q) (goodX : (Fin q → V) → Prop) (good0 : V → Prop)
     (hgood : ∀ X, goodX X → good0 (X ⟨0, hq_pos⟩))
@@ -2104,9 +2106,9 @@ theorem card_slicePoly_of_X_and_fiber [Finite X_ab] [Finite V] {hq : 2 * q ≤ m
     _ = (C_X * C_fib) * Nat.card {t : X_ab × (Fin m → V) // _} := by ring
 
 /-- **Unified Section 22.4 opaque density theorem (`2 ≤ t`):**
-For ANY `2 ≤ t`, any `c`, and `needK : Bool`, produces a symplectic move `L` such that the moved
-`slicePoly` (with `linD_L` for `L`) satisfies the density bound
-`p ^ (2 * t + 5 + if needK then 1 else 0) * D_t.index`. -/
+For `2 ≤ t` under the hypotheses below, some move `L` gives a fraction at least
+`1 / (p ^ (2 * t + 5 + if needK then 1 else 0) * D_t.index)` of inputs solving the moved slice
+equation and satisfying the requested kernel avoidance. -/
 theorem card_slicePoly_proportional_ge [Fact p.Prime] [Finite X_ab] [Finite V] [Finite E]
     (hX_P : IsPGroup p X_ab) (hV_P : IsPGroup p V)
     {hq : 2 * q ≤ m} (hq_pos : 0 < q) {diag : Fin q → ℤ} {E_exp : ℤ}
@@ -2567,9 +2569,7 @@ theorem cubicSubMove_eq_cubicEval {e : ℤ} {N m q t : ℕ} {hq : 2 * q ≤ m} {
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [map_zpow liftDt, map_zpow eDt, toAdd_zpow, zsmul_eq_mul]; rfl
 
-/-- **Section 22.4 main theorem on `H = oneDigitH G p (p ^ r)` (divisible `x`-row, `2 ≤ t`):**
-Under the arithmetic budget `p ^ (t + 5 + δ) ≤ |W[p ^ r]| * |Ω|` (where `δ = 1` if `|D ^ e| > 1`,
-else `0`), every Smith-form word with divisible `x`-row satisfies `FibreBoundWF G h3 W`. -/
+/-- **Section 22.4.** Apply the proportional count on `oneDigitH` for a divisible `x`-row. -/
 theorem fibreBoundWF_of_proportional_oneDigitH (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
     (hsmith : IsSmithForm W q hq diag) (hq_pos : 0 < q)
@@ -2689,9 +2689,7 @@ theorem fibreBoundWF_of_proportional_oneDigitH (hcyc : IsCyclic (thirdLayer (⊤
               commutator G ⧸ derivedThirdLayer G).ker * Nat.card (oneDigitOmega G p (p ^ r)) := by
           ring
 
-/-- **Section 22.4 theorem on `H = commutator G` (arbitrary `x`-row, for Subcase 1.3b at
-`t ≥ 3`):** under `p ^ (t + 5 + δ) ≤ |W[p ^ r]|`, `FibreBoundWF G h3 W` holds with NO
-divisibility hypothesis on `W.b`. -/
+/-- **Section 22.4.** Use `H = commutator G` to allow arbitrary `x`-rows in Subcase 1.3b. -/
 theorem fibreBoundWF_of_proportional_commutator (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
     (hsmith : IsSmithForm W q hq diag) (hq_pos : 0 < q)
@@ -2814,9 +2812,7 @@ theorem fibreBoundWF_of_proportional_commutator (hcyc : IsCyclic (thirdLayer (�
               commutator G ⧸ derivedThirdLayer G).ker :=
           Nat.mul_le_mul_left _ hbudget
 
-/-- **Subcase 1.3b at `t = 2`, `a ∈ {0, 2}` on `H = commutator G`:**
-When `∀ y z, tripleV h3 y z y ∈ D ^ p` (so `1 ≤ contentR T`) and `minOrbitPropVal ∈ {0, 2}` and
-`p ^ (5 + δ) ≤ |W[p ^ r]|`, `FibreBoundWF G h3 W` holds. -/
+/-- **Subcase 1.3b at `t = 2`.** Treat orbit minima `0` and `2` on `H = commutator G`. -/
 theorem fibreBoundWF_of_commutator_t2_a0_or_a2 (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
     (hsmith : IsSmithForm W q hq diag) (hq_pos : 0 < q)

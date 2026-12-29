@@ -24,17 +24,21 @@ import Mathlib.Tactic.Ring
 
 This module formalizes Section 22.3:
 1. Block-diagonal `SL₂(ZMod p)` moves (`IsBlockDiag`), exact action on `propVec`, orbit-minimal
-   proportional valuation `minOrbitPropVal`, and `c0Eval` invariance across moves.
+   proportional valuation `minOrbitPropVal`, and compatibility of `c0Eval` across moves when both
+   `b0Eval` terms vanish and `T` satisfies Jacobi and alternates in the first two slots.
 2. Complete algebraic classification of nonzero binary `(1, 2) / (2, 1)` pencils over `ZMod p`
-   (`pencil_classify_zmod`): direct witness on side 1 or 2, Exceptional Form 1, or (at `p = 2`)
+   (`Pencil.classify`): direct witness on side 1 or 2, Exceptional Form 1, or (at `p = 2`)
    Exceptional Form 2 — with zero division by `2`.
-3. Symplectic shear escape (`shear_escape_exceptional`): one shear breaks Exceptional Form 1 or 2
-   on an orbit-minimal word while preserving `propVal = a_min`.
+3. For items 3 and 5 assume `1 ≤ t`, `2 * q ≤ m`, `T` alternating in its first two slots and
+   satisfying Jacobi, `T₁ ≠ 0`, `a_min < t` and `∀ i < j, ∃ η, E_exp ∣ diag i * η - diag j`.
+   Given an exceptional pencil on distinct paired blocks at the orbit minimum,
+   `shear_escape_exceptional` uses block rotations followed by one shear to obtain a direct
+   witness, possibly swapping the two blocks, while retaining `propVal = a_min`.
 4. Explicit `partnerP1`/`partnerP2`/`partnerP3` and `spareP1`/`spareP2`/`spareP3` expansions of
    `c0Eval` along partner shifts and spare shifts, together with their `IsPolyMap` degree bounds.
-5. `exists_linear_tau_witness`: Cases 1–4 producing a moved word with `propVal = a_min` and either
-   a partner shift (`P₃ ≡ 0`, `deg P₂ ≤ 3`) or a spare shift (`deg P₃ ≤ 1`, `deg P₂ ≤ 2`) and a
-   witness `X*` with `P₃(X*) = 0`, `P₂(X*) ≠ 0`, and (when `needK = true`) `X* 0 ∉ kerLast ht T`.
+5. For finite `V` and `0 < q` under the assumptions in item 3, `exists_linear_tau_witness` gives
+   a move attaining the minimum and a partner or spare shift with `d₂ + d₃ ≤ 3`, `P₃(X*) = 0`,
+   `P₂(X*) ≠ 0` and, when `needK = true`, `X* 0 ∉ kerLast ht T`.
 -/
 
 public section
@@ -78,7 +82,7 @@ theorem isBlockDiag_mul {hq : 2 * q ≤ m} {M₁ M₂ : Matrix (Fin m) (Fin m) �
       rw [h₁.1 _ _ hblk, zero_mul]
     · intro h; exact absurd (Finset.mem_univ _) h
 
-/-- A `SympStep` list containing no shears has a block-diagonal integer matrix. -/
+/-- The matrix of a single `SympStep.trPairL` is block diagonal. -/
 private theorem isBlockDiag_trPairL {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {E_exp : ℤ}
     (k : Fin q) (s : ℤ) :
     IsBlockDiag hq (SympStep.trPairL (hq := hq) (diag := diag) (E_exp := E_exp) k s).mat := by
@@ -117,7 +121,8 @@ private theorem isBlockDiag_trPairR {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {E
           spareIdx hq sp = ⟨2 * k.val, by omega⟩ then s else 0) = 1
     rw [ite_eq_left rfl, ite_eq_right hnot, add_zero]
 
-/-- Lift a single `SL₂(ZMod p)` matrix on pair block `k` into a block-diagonal `SympMove`. -/
+/-- Lift a single `SL₂(ZMod p)` matrix on pair block `k` using a list of `SympStep` values
+whose matrix is block diagonal. -/
 theorem exists_sl2Move_pair_blockDiag [Fact p.Prime] {hq : 2 * q ≤ m}
     {diag : Fin q → ℤ} {E_exp : ℤ} (k : Fin q) (a b c d : ZMod p) (hdet : a * d - b * c = 1) :
     ∃ L : List (SympStep hq diag E_exp),
@@ -277,8 +282,8 @@ theorem exists_sl2Move_pair_blockDiag [Fact p.Prime] {hq : 2 * q ≤ m}
         _ = d := by rw [← mul_assoc, inv_mul_cancel₀ ha, one_mul]
     exact ⟨_, by simpa [h21, h12, h22] using h1⟩
 
-/-- Lift simultaneous `SL₂(ZMod p)` orientations on all `q` pairs into a single block-diagonal
-`SympMove`. -/
+/-- Lift simultaneous `SL₂(ZMod p)` orientations on all `q` pairs using one list of `SympStep`
+values whose matrix is block diagonal. -/
 theorem exists_sl2Move_all_pairs_blockDiag [Fact p.Prime] {hq : 2 * q ≤ m}
     {diag : Fin q → ℤ} {E_exp : ℤ}
     (a b c d : Fin q → ZMod p) (hdet : ∀ k : Fin q, a k * d k - b k * c k = 1) :
@@ -510,8 +515,8 @@ theorem propVal_eq_min_of_c0Eval_ne [Fact p.Prime] (ht : 1 ≤ t)
   have hdvd0 := pow_dvd_cremEval ht hself hjac hnontriv (by omega : a ≤ t) hdiv0 w
   exact hne ((divP_eq_zero_iff hdvd0).mpr hdvd1)
 
-/-- `IsBlockDiag` `SL₂` rotation preserves `propVal` when it stays at `a_min`, and `c0Eval` at
-`propVec` is unchanged under the rotated exponents. -/
+/-- For `IsBlockDiag M`, evaluating the transformed tensor on `propVec` agrees under `c0Eval`
+with using the original tensor and transformed pair exponents. -/
 theorem c0Eval_blockDiag_propVec [Fact p.Prime]
     (T : V →* V →* V →* Multiplicative (ZMod (p ^ t)))
     (hself : ∀ x z, T x x z = 1) (hjac : ∀ x y z, T x y z * T y z x * T z x y = 1)
@@ -1622,8 +1627,8 @@ theorem basePropVec_mul_spareStep (hq : 2 * q ≤ m) (s₀ : Fin (m - 2 * q)) (w
         have := congrArg Fin.val h; dsimp [spareIdx] at this ⊢; omega))
       dsimp only; rw [ite_eq_right hne]
 
-/-- Helper: a trilinear map `G` with each argument either a coordinate projection `X k` or a
-constant `c : V` is an `IsPolyMap` of degree equal to the number of non-constant arguments. -/
+/-- Substituting projections or constants into a trilinear map gives a polynomial map of degree
+at most the number of projection slots. -/
 theorem isPolyMap_trilin_sum [Fact p.Prime] (G : V →* V →* V →* Multiplicative (ZMod p))
     (a₁ a₂ a₃ : Fin q ⊕ V) :
     let ev : Fin q ⊕ V → (Fin q → V) → V := fun a X => Sum.elim X (fun v => v) a
@@ -3028,12 +3033,7 @@ theorem partnerP3_eq_zero_of_noTwoBlockTouching [Fact p.Prime] (ht : 1 ≤ t)
     rw [h1, h2, add_zero]
   · unfold partnerP3 norm2Coeff; simp [hca]
 
-/-- **Universal 3-block partner-shift witness (used for Case 4a AND the Case 2 / Case 3 fallback):**
-Given an orbit-minimal `c_cur` with `NoTwoBlockTouching` at paired block `i₀`, and a nonzero
-3-block component `norm3Map T c_cur a x y z' X₀ Y₀ Z₀ ≠ 0` involving `pairBlk hq i₀`, rotates
-into `L_rot` so partner shift on `i₀` has `partnerP3 ≡ 0` identically, `propVal = a`, and
-`partnerP2 X* ≠ 0` (with `X* i₀ ∉ kerLast ht T` whenever `needI0 = true`, and if `i₀ ≠ 0` with
-all 3-block terms on block `0` vanishing, `X* 0` can be chosen freely outside `kerLast ht T`). -/
+/-- Identify the ordered triple contributing to the three-block partner witness. -/
 private theorem fin_triple_uniq {α : Type*} {f : α → ℕ} {x y z a b d : α}
     (hxy : f x < f y) (hyz : f y < f z) (hab : f a < f b) (hbd : f b < f d)
     (ha : a = x ∨ a = y ∨ a = z) (hb : b = x ∨ b = y ∨ b = z) (hd : d = x ∨ d = y ∨ d = z) :
@@ -3823,10 +3823,11 @@ theorem exists_threeBlock_partner_witness [Fact p.Prime] (ht : 1 ≤ t)
   exact ⟨L_next, z₁, X_star, by rw [← hc_rot_orb]; exact hval_rot,
     by rw [← hc_rot_orb]; exact hP3_zero, by rw [← hc_rot_orb]; exact hP2_ne, hXstar0⟩
 
-/-- Target witness package of Section 22.3: a moved word `L` at orbit-minimal valuation `a < t`,
-either a partner shift (`r₀ = pairV i₀`, `dir X = X i₀`, `P₃ ≡ 0`, `d₂ = 3, d₃ = 0`) or a spare
-shift (`r₀ = spareIdx s₀`, `dir X = w₀`, `z₀ s₀ = 1`, `d₂ = 2, d₃ = 1`), with `P₃(X*) = 0`,
-`P₂(X*) ≠ 0`, and (when `needK = true`) `X* 0 ∉ kerLast ht T`. -/
+/-- The witness for Section 22.3 consists of a move attaining the orbit minimum and a shift
+along a partner (`r₀ = pairV i₀`, `dir X = X i₀`) or a spare (`r₀ = spareIdx s₀`, `dir X = w₀`,
+`z₀ s₀ = 1`). The expansion `P₁ + P₂ τ + P₃ τ²` has the specified quadratic coefficient and
+polynomial degree bounds `d₂ + d₃ ≤ 3` for `P₂, P₃`. At some `X*`, `P₃(X*) = 0`, `P₂(X*) ≠ 0`
+and, when `needK = true`, `X* 0 ∉ kerLast ht T`. -/
 @[expose] def HasLinearTauWitness (ht : 1 ≤ t)
     (T : V →* V →* V →* Multiplicative (ZMod (p ^ t))) (hq : 2 * q ≤ m) (hq_pos : 0 < q)
     (diag : Fin q → ℤ) (E_exp : ℤ) (c : Fin m → Fin m → Fin m → ℤ) (needK : Bool) : Prop :=
@@ -5748,11 +5749,8 @@ private theorem case4_pure_threeBlock [Fact p.Prime] (ht : 1 ≤ t)
       exact hasLinearTauWitness_of_spare ht hself hjac hnontriv hq_pos hlt L_min s₁ X₀ z₀ hz₀_1
         X_star hmin hP3_0 hP2_ne (fun _ => by simp [X_star, hvK_not])
 
-/-- **Section 22.3 Main Lemma (Linear-in-`τ` proportional witness):**
-Whenever `minOrbitPropVal T hq diag E_exp c < t`, produces a moved word `L` in the symplectic
-orbit of `c` still at `propVal = minOrbitPropVal` together with either a partner shift (`P₃ ≡ 0`,
-`deg P₂ ≤ 3`) or a spare shift (`deg P₃ ≤ 1`, `deg P₂ ≤ 2`) and a witness `X*` satisfying
-`P₃(X*) = 0`, `P₂(X*) ≠ 0`, and (when `needK = true`) `X* 0 ∉ kerLast ht T`. -/
+/-- **Section 22.3.** Construct the linear-in-`τ` witness for the proportional count when the
+orbit minimum lies below `t`. -/
 theorem exists_linear_tau_witness [Fact p.Prime] [Finite V] (ht : 1 ≤ t)
     {T : V →* V →* V →* Multiplicative (ZMod (p ^ t))}
     (hself : ∀ x z, T x x z = 1) (hjac : ∀ x y z, T x y z * T y z x * T z x y = 1)

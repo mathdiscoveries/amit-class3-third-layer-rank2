@@ -133,7 +133,7 @@ theorem exists_reduced_slices {N : ℕ} (P : MvPolynomial (Fin (N + 1)) (ZMod p)
 
 /-! ### The support bound -/
 
-/-- A polynomial in one variable with leading exponent `b` is nonzero at `p - b` points. -/
+/-- A nonzero polynomial of degree `b` over `ZMod p` has at least `p - b` nonzero evaluations. -/
 theorem sub_le_card_ne_zero (c : ℕ → ZMod p) (b : ℕ) (hc : c b ≠ 0) :
     p - b ≤ (Finset.univ.filter fun a : ZMod p =>
       ∑ j ∈ Finset.range (b + 1), c j * a ^ j ≠ 0).card := by

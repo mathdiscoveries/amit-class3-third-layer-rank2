@@ -30,11 +30,13 @@ linear `cpLin`, `x`-row `cpXRow`, disjoint Smith pairs `cpPair`, repeated-letter
 and three-distinct-letter triples `cpDist`.
 
 1. Exact coefficient extraction for each of the disjoint multidegrees (`coeff_centralPairPoly_*`).
-2. `exists_smooth_zero_centralPair` (§18.1): after dividing out the highest common power `p ^ a`,
-   the formal mod-`p` reduction always has a smooth zero (including `p = 2` via polarization of
-   `τ`).
-3. `card_smooth_small_centralPair` (§18.2): with generators adapted to `K = ker Γ₁` (`ℓ = 1`) and
-   `a = 0`, smooth zeros have density at least `p ^ (-3)`.
+2. In `exists_smooth_zero_centralPair` (§18.1), assume `2 * q ≤ m`, `μ r r = 0` for all `r` and
+   `C3` zero on repeated indices. At `p = 2` also require `τ a₀ b₀ c₀ + τ a₀ c₀ b₀` odd for some
+   `a₀, b₀, c₀` with `b₀ ≠ c₀`. If `p ^ a` divides every coefficient and the divided polynomial
+   is nonzero modulo `p`, its reduction has a smooth zero.
+3. In the `a = 0` branch of `card_zeros_centralPair_small_ge` (§18.2), generators adapted to
+   `K = ker Γ₁` (`ℓ = 1`) allow `card_smooth_of_affine_quad_ge` to give smooth-zero density
+   at least `p ^ (-3)`.
 4. `card_zeros_centralPair_ge`, `card_zeros_centralPair_small_ge`: resulting zero-density bounds
    modulo `p ^ d` for `m_W ≥ 4` and for `d = 2, m_W = 3, ℓ = 1`.
 -/
@@ -1135,9 +1137,9 @@ private theorem eval_pderiv_inl_single_eq_zero_of_two_inr {R : Type*} [CommRing 
         rw [Pi.single_eq_of_ne (Sum.inr_ne_inl), zero_pow hb])
     rw [hprod, mul_zero]
 
-/-- **Section 18.1 (smooth zero after factor removal).** If `p ^ a` divides every coefficient of
-`F = centralPairPoly ...` and `divPolyPow p a F` is nonzero modulo `p`, then `divPolyPow p a F`
-has a smooth mod-`p` zero. Works at all primes, including `p = 2`. -/
+/-- **Section 18.1 (smooth zero after factor removal).** The diagonal restrictions on `μ`
+and `C3` isolate the relevant coefficients. At `p = 2` the proof also uses the odd sum
+`τ a₀ b₀ c₀ + τ a₀ c₀ b₀` with `b₀ ≠ c₀`. -/
 theorem exists_smooth_zero_centralPair (hq : 2 * q ≤ m)
     (α : Fin M_A → ℤ) (β : Fin M_A → Fin m → Fin N_V → ℤ) (γ : Fin q → Fin N_V → Fin N_V → ℤ)
     (μ : Fin m → Fin m → ℤ) (hμ : ∀ r, μ r r = 0)

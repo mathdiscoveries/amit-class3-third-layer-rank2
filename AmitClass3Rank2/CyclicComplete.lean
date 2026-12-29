@@ -39,8 +39,10 @@ three with cyclic third layer `D = [[G, G], G]`:
    finite abelian `p`-group torsion tower identities without invoking the structure theorem.
 2. `powTorsCard_ge_sq_of_noncyclic_action_pow_p`: unified injection proving
    `p ^ 2 ≤ |(W ^ (p ^ (1 + δ)))[p]|` whenever `(actionMod h3 e).range ^ p` is noncyclic.
-3. `cyclic_rank3_budget`: proves the Section 22.2 (`h = 1`) budget `p ^ 6 ≤ |W[p ^ r]| * |Ω|`
-   and the Eq. (22.1) (`h ≥ 2`) budget `p ^ (t + 5 + δ) ≤ |W[p ^ r]| * |Ω|`.
+3. For a finite `p`-group as above, suppose `e` has valuation `r`, `|D/D^e| = p^t`, `2 ≤ t ≤ r`,
+   `|W/W^p| > p²` and `W^(p^r) ≠ ⊥`. Then `cyclic_rank3_budget` gives `p^6 ≤ |W[p^r]| * |Ω|`.
+   If `(actionMod h3 e).range ^ p` is noncyclic, the lower bound is also `p^(t+5+δ)`, where
+   `δ` is `0` for trivial `endpointPower h3 e` and `1` otherwise.
 4. `fibreBoundWF_of_cyclic_pgroup`: full case tree for a Smith-form word on a finite `p`-group
    of class at most three with cyclic third layer.
 5. `amit_class_three_cyclic_third_layer`: headline compared theorem lifted across Sylow subgroups,

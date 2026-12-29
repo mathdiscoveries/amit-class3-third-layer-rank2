@@ -25,9 +25,11 @@ import Mathlib.Tactic.Ring
 When a word form in Smith form has a unit coefficient in the `x`-row, we restrict `x` to
 `A = [G, G]`, fix the non-second-endpoint letters `u`, take the homomorphism kernel modulo `D`,
 and shift `(x, v_second) ↦ (x * a₀ ^ j, v_second * (w₀ ^ p) ^ j)` for `j ∈ ZMod (p ^ t)`.
-Because every second-endpoint shift is a `p`-th power, the cubic tail contributes only
-`p`-multiples to the `j`, `j ^ 2`, and `j ^ 3` terms in `D_t ≃ ZMod (p ^ t)`, while the linear
-slope stays a unit modulo `p`; hence the `D_t`-coordinate is bijective in `j`.
+For fixed `u` the shift count requires the power-plus-pair increment to lie in `D_t` and the
+combined linear slope to lie outside `D_t ^ p`. In cyclic `D_t ≃ ZMod (p ^ t)` this slope is a
+unit modulo `p`. The second-endpoint shifts are `p`-th powers, so the cubic tail contributes only
+`p`-multiples to the linear, quadratic and cubic coefficients. Thus the `D_t`-coordinate is
+bijective in `j`.
 
 1. `bijective_cubic_unit_slope_zmod_pow`: `j ↦ c₁ * j + p * (d₂ * j ^ 2 + d₃ * j ^ 3)` is
    bijective on `ZMod (p ^ t)` whenever `c₁` is a unit.
@@ -183,7 +185,8 @@ variable {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [Finite G] (hP : IsPGrou
   (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G)
 include hP h3
 
-/-- In a cyclic finite `p`-group `D`, any element not in `D ^ p` generates `D`. -/
+/-- For cyclic `D`, if some `bracketAV h3 a y` projects outside `D_t ^ p`, then
+`x ↦ bracketAV h3 x y` maps onto `D`. -/
 theorem surj_bracketAV_of_not_mem_pow_Dt (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {e : ℤ} {a : commutator G} {y : G ⧸ commutator G}
     (ha : let := endpointQuotCommGroup h3 e

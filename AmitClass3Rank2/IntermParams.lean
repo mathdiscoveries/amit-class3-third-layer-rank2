@@ -31,7 +31,8 @@ For a level `r`, with `A = [G, G]`, `D = [[G, G], G]`, `W = A ⧸ D` and `V = G 
 * `Lspace r = V ⧸ (pV + V[pʳ])` with `sI r = dim Lspace r`;
 * `OmegaSub r = (pʳV)[p]`, `HSub r = π⁻¹(OmegaSub r)`;
 * `betaPlus r : L × L → P`, `(ȳ, z̄) ↦ pʳ[y, z] mod pʳ⁺¹W`, alternating and spanning;
-* `ESub r = pʳA · D`, `deltaI r = dim D ⧸ (D ⊓ pE) ≤ 2`, and the ranks `rhoI`, `dI`.
+* `ESub r = pʳA · D`, the ranks `rhoI`, `dI`, and `deltaI r = dim D ⧸ (D ⊓ pE)`, which is at most
+  2 when `D ≅ C_p × C_p`.
 
 The definitions take the prime `p` explicitly; only the counting lemmas need `IsPGroup p G`.
 -/
@@ -264,7 +265,8 @@ abbrev DmodpE (p : ℕ) {G : Type*} [Group G]
     (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G) (r : ℕ) : Type _ :=
   derivedThirdLayer G ⧸ (pESub p h3 r).subgroupOf (derivedThirdLayer G)
 
-/-- `δ r = dim_{𝔽_p} (D ⧸ (D ⊓ pE))`; `D` is elementary, so `ModPVec` changes nothing. -/
+/-- `δ r = dim_{𝔽_p} (D ⧸ (D ⊓ pE))`. Since `D ≤ E`, the quotient is killed by `p`, so `ModPVec`
+changes nothing. -/
 @[expose] noncomputable def deltaI (p : ℕ) [Fact p.Prime] {G : Type*} [Group G]
     (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G) (r : ℕ) : ℕ :=
   letI := derivedCommGroup h3

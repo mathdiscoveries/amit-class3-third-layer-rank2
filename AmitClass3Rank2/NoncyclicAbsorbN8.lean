@@ -2213,7 +2213,7 @@ private theorem absorbAlg_density_h2_irred {p : ℕ} [Fact p.Prime] {V W X : Typ
     obtain ⟨s₀, Z0, hZ0⟩ := hP_all
     have hSZ := two_mul_card_k2Quad_ne_zero hirr (fun r l => c r s₀ l - c s₀ r l) (P s₀)
       (fun _ => rfl) ⟨Z0, hZ0⟩
-    -- Bijection `V ≃ F × K` sending `(x, y), u ↦ x • e₁ + y • e₂ + u.1`.
+    -- Bijection `F × K ≃ V` sending `((x, y), u) ↦ x • e₁ + y • e₂ + u.1`.
     let eV : F × K ≃ V := Equiv.ofBijective (fun fu => fu.1.1 • e₁ + fu.1.2 • e₂ + fu.2.1) (by
       constructor
       · rintro ⟨⟨x1, y1⟩, u1⟩ ⟨⟨x2, y2⟩, u2⟩ h
@@ -2483,7 +2483,7 @@ private theorem absorbAlg_density_h2_irred {p : ℕ} [Fact p.Prime] {V W X : Typ
 
 /-- Normalized second half of `h = 2` (`dim W = 3`, `∀ χ ≠ 0, d(χ) = 2`): given canonical
 basis `e₁, e₂` of a complement to `K` and basis `w1, w2, w3` of `W` with `D(Γ e₁) = (μ1, μ2)`
-and `D(Γ e₂) = (μ2, μ3)`, closes Eq. (13.1) with `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
+and `D(Γ e₂) = (μ2, μ3)`, closes Eq. (R13.1) of the appendix with `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
 private theorem absorbAlg_density_of_conjRank_two_norm {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]
     [AddCommGroup W] [Module (ZMod p) W] [Finite W]
@@ -2790,7 +2790,7 @@ private theorem absorbAlg_density_of_conjRank_two_norm {p : ℕ} [Fact p.Prime] 
             simp only [one_smul, zero_smul, add_zero, hD_M1]; exact hl_rel u
 
 /-- Case `h = 2` (`dim W = 3`, `∀ χ ≠ 0, d(χ) = 2`, all `p ≥ 2`, arbitrary `K`):
-closes Eq. (13.1) with `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
+closes Eq. (R13.1) of the appendix with `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
 theorem absorbAlg_density_of_conjRank_two {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]
     [AddCommGroup W] [Module (ZMod p) W] [Finite W]
@@ -3140,7 +3140,7 @@ end N8H2
 section TheoremN8
 
 /-- **Theorem N8 (all `p ≥ 2`, all `m ≥ 0`, arbitrary `K`):**
-For `dim W = 3`, Eq. (13.1) satisfies `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}` whenever
+For `dim W = 3`, Eq. (R13.1) of the appendix satisfies `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}` whenever
 `h ∈ {1, 2, 5, 6}` or there exists a nonzero `χ ∈ (𝔽_p²)*` with `d(χ) ≤ 1`. -/
 theorem absorbAlg_density_of_N8 {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]

@@ -233,8 +233,8 @@ theorem cubicTail_add (c c' : Fin m → Fin m → Fin m → ℤ) (v₁ v₂ v₃
       ∏ r : Fin m, ∏ l : Fin m, ∏ s : Fin m, tripleV h3 (v₁ r) (v₂ l) (v₃ s) ^ c' r l s
   simp only [zpow_add, Finset.prod_mul_distrib]
 
-/-- Bracketing the pair product `∏ r < l, ⁅y r, y l⁆ ^ q r l` with the linear tail gives a cubic
-tail. -/
+/-- Evaluating the linear tail on the inverse pair product gives the cubic tail with coefficients
+`-(q r l * b s)` for `r < l`, zero otherwise. -/
 theorem linTail_pairProd_inv (q : Fin m → Fin m → ℤ) (b : Fin m → ℤ) (y : Fin m → G) :
     linTail h3 b (pairProd h3 q y)⁻¹ (fun i => QuotientGroup.mk' (commutator G) (y i)) =
       cubicTail h3 (fun r l s => if r < l then -(q r l * b s) else 0)

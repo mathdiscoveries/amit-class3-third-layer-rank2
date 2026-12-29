@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture"
-  description: "Pure-kernel Lean 4.35 + Mathlib formalization of two partial cases of the Amit conjecture. Let G be a finite nilpotent group of nilpotency class at most 3, and let N_w(1) count the tuples g in G^k with w(g) = 1. Theorem 1: if for every prime p and every Sylow p-subgroup P of G the third lower central term [[P, P], P] is cyclic or isomorphic to C_p x C_p, then every word w in k >= 1 letters satisfies N_w(1) >= |G|^(k - 1). Theorem 2: the same bound holds when [[G, G], G] is cyclic. Both of the 2 compared theorems are proved with zero sorry in the proved library, zero native_decide and standard axioms only. Not claimed: class 4 or more, third layers that are neither cyclic nor isomorphic to C_p x C_p (for example C_p^3 or C_4 x C_2), and fibres over elements other than the identity. The Amit conjecture for all finite nilpotent groups stays open. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
+  description: "Pure-kernel Lean 4.35 + Mathlib formalization of two partial cases of the Amit conjecture. Let G be a finite nilpotent group of nilpotency class at most 3, and let N_w(1) count the tuples g in G^k with w(g) = 1. Theorem 1: if for every prime p and every Sylow p-subgroup P of G the third lower central term [[P, P], P] is cyclic or isomorphic to C_p x C_p, then every word w in k >= 1 letters satisfies N_w(1) >= |G|^(k - 1). Theorem 2: the same bound holds when [[G, G], G] is cyclic. Both of the 2 compared theorems are proved with zero sorry in the proved library, zero native_decide and standard axioms only. Not claimed: class 4 or more, Sylow third layers that are neither cyclic nor isomorphic to C_p x C_p (for example C_p^3 or C_4 x C_2), and fibres over elements other than the identity. The Amit conjecture for all finite nilpotent groups stays open. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/amit-class3-third-layer-rank2"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25554206"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research finding. Its written proof (Sections 1 to 22 for the cyclic third layer; Section 13, Corollary N17, with Sections 23 to 27 for the third layer C_p x C_p) is the source of both compared theorems (2 of 2 compared claims proved, zero external Lean barriers). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/amit-class3-third-layer-rank2."
+    note: "Companion research finding. Its written proof (the paper and appendix §§8, 11–22 for the cyclic third layer, and appendix §R13, Corollary N17, with §§23–27 for the third layer C_p x C_p) is the source of both compared theorems (2 of 2 compared claims proved, zero external Lean barriers). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/amit-class3-third-layer-rank2."
   - title: "Characters and solutions to equations in finite groups"
     authors:
       - "Alon Amit"
@@ -39,8 +39,8 @@ sources:
     id: "arxiv:1101.4286"
     type: paper
     location: "https://arxiv.org/abs/1101.4286"
-    relationship: background
-    note: "Proves the identity-fibre bound for nilpotency class 2 (Theorem 1.1) and its passage to semidirect products with an abelian normal factor (Proposition 1.3). Section 1 read."
+    relationship: adapts
+    note: "amit_class_three_cyclic_third_layer and amit_class_three_rank_two_third_layer extend the class-two identity-fibre bound of Theorem 1.1 to the respective class-three cases stated here. Lean proves the bound directly. The semidirect-product extension with an abelian normal factor (Proposition 1.3) is background. Section 1 read."
   - title: "Words and characters in finite p-groups"
     authors:
       - "Ainhoa Iniguez Goizueta"
@@ -48,8 +48,8 @@ sources:
     id: "arxiv:1406.5395"
     type: paper
     location: "https://arxiv.org/abs/1406.5395"
-    relationship: background
-    note: "Second proof of the identity-fibre bound for nilpotency class 2 (Theorem 2.4). Separate later results on fibre-counting functions of class-2 p-groups: generalized characters for every prime (Theorem 3.2), characters for odd p (Theorem 4.3), and a criterion for the power words x^(2^r) on 2-groups (Theorem 5.6). Sections 1, 2 and 3 read; statements of Theorems 4.3 and 5.6 read. J. Algebra 2017."
+    relationship: adapts
+    note: "Theorem 2.4 gives a second proof of the class-two identity-fibre bound. Lean proves this bound directly and extends it in amit_class_three_cyclic_third_layer and amit_class_three_rank_two_third_layer. Separate later results on fibre-counting functions of class-2 p-groups: generalized characters for every prime (Theorem 3.2), characters for odd p (Theorem 4.3), and a criterion for the power words x^(2^r) on 2-groups (Theorem 5.6). Read in full (arXiv version 3). J. Algebra 2017."
   - title: "Enumerating fibres of commutator words over p-groups"
     authors:
       - "Matthew Levy"
@@ -76,8 +76,8 @@ sources:
     id: "arxiv:2201.04860"
     type: paper
     location: "https://doi.org/10.1007/s40879-023-00644-x"
-    relationship: background
-    note: "Section 3 (The Polynomial Argument) applies Warning's second theorem to a word with values in a central subgroup of order p; the counting of one central equation by this polynomial method is credited to it. Section 1 read; Section 2 read; Section 3 read."
+    relationship: adapts
+    note: "Section 3 (The Polynomial Argument) applies Warning's second theorem to a word with values in a central subgroup of order p. The written proof credits this method for counting solutions of one central equation. Lean proves the prime-field zero bound from a support estimate in card_le_mul_card_zeros and uses it in card_zeros_cubic_linear_ge. Section 1 read; Section 2 read; Section 3 read."
   - title: "Automorphic word maps and Amit-Ashurst conjecture"
     authors:
       - "Harish Kishnani"
@@ -119,8 +119,8 @@ sources:
     id: "https://github.com/Hwzw/algebra-number-theory-drafts/blob/b84060823a0765d09085c810b809d4e8fbfab21e/papers/P38-chain-ring-word-fibres/manuscript.md"
     type: other
     location: "https://github.com/Hwzw/algebra-number-theory-drafts/blob/b84060823a0765d09085c810b809d4e8fbfab21e/papers/P38-chain-ring-word-fibres/manuscript.md"
-    relationship: background
-    note: "Unrefereed draft of 9 September 2026 (Zweiman 2026). Theorem 1.1 states the Amit-Ashurst bound for nilpotent metacyclic groups; Theorem 1.2 states it for p-groups with an elementary abelian normal subgroup and cyclic quotient. Overlaps the class-three identity bound proved here for those groups. Theorem statements read; proofs not checked."
+    relationship: independently-proves
+    note: "Unrefereed draft of 9 September 2026 (Zweiman 2026). Theorem 1.1 states the Amit-Ashurst bound for nilpotent metacyclic groups; Theorem 1.2 states it for p-groups with an elementary abelian normal subgroup and cyclic quotient. On the class-three groups common to the respective results, amit_class_three_rank_two_third_layer and amit_class_three_cyclic_third_layer independently prove the identity-fibre specialization. Neither Lean theorem treats other fibres. Theorem statements read; proofs not checked."
   - title: "Exact Word-Map Distributions on Four-by-Four Unitriangular Groups"
     authors:
       - "A. Ferudun"
@@ -128,7 +128,7 @@ sources:
     type: other
     location: "https://doi.org/10.5281/zenodo.23142917"
     relationship: background
-    note: "Unrefereed report AMR-011-0049 (2026). States the Amit-Ashurst bound for the groups UT_4 over finite fields (Corollary 3) and an identity bound for full unitriangular groups of every dimension (Proposition 4). Read in full; proofs not checked."
+    note: "Unrefereed preprint (2026). States the Amit-Ashurst bound for the groups UT_4 over finite fields (Corollary 3) and an identity bound for full unitriangular groups of every dimension (Proposition 4). Read in full; proofs not checked."
   - title: "On the weight structure of Reed-Muller codes"
     authors:
       - "T. Kasami"
@@ -158,6 +158,292 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference surfaced in litsearch."
+  - title: "On Generalized Commutator"
+    authors:
+      - "Sunil Kumar Prajapati"
+      - "Rajat Kanti Nath"
+    id: "arXiv:1605.01264"
+    type: paper
+    location: "https://arxiv.org/abs/1605.01264"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Published as On the number of solutions of a generalized commutator equation in finite groups. Journal version at doi:10.1007/s10474-018-0863-2."
+  - title: "Probabilistically nilpotent groups"
+    authors:
+      - "Aner Shalev"
+    id: "arXiv:1801.07197"
+    type: paper
+    location: "https://arxiv.org/abs/1801.07197"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1090/proc/13867."
+  - title: "On Semi-Rational Groups"
+    authors:
+      - "Tzoor Plotnikov"
+    id: "arXiv:1803.07120"
+    type: paper
+    location: "https://arxiv.org/abs/1803.07120"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "On the probability distribution associated to commutator word map in finite groups II"
+    authors:
+      - "Tushar Kanta Naik"
+    id: "arXiv:1805.00091"
+    type: paper
+    location: "https://arxiv.org/abs/1805.00091"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1080/00927872.2019.1570239."
+  - title: "Probabilistically nilpotent groups of class two"
+    authors:
+      - "Sean Eberhard"
+      - "Pavel Shumyatsky"
+    id: "arXiv:2108.02021"
+    type: paper
+    location: "https://arxiv.org/abs/2108.02021"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1007/s00208-023-02567-0."
+  - title: "Higher Commutativity in Finite Groups, Rigidity, Extremal bounds, and Heisenberg-Type Families"
+    authors:
+      - "Vadim E. Levit"
+      - "Robert Shwartz"
+    id: "arXiv:2605.17171"
+    type: paper
+    location: "https://arxiv.org/abs/2605.17171"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Engel probability in wreath products of p-groups"
+    authors:
+      - "Iker de las Heras"
+      - "Tommaso Toti"
+      - "Matteo Vannacci"
+    id: "arXiv:2607.11605"
+    type: paper
+    location: "https://arxiv.org/abs/2607.11605"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Comparing word probabilities in finite groups"
+    authors:
+      - "Lorenzo Putignano"
+      - "Matteo Vannacci"
+    id: "arXiv:2610.23100"
+    type: paper
+    location: "https://arxiv.org/abs/2610.23100"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "A unipotent witness: vanishing orders of word maps on SU(2) and lengths in the lower central series"
+    authors:
+      - "Daniel Keren"
+    id: "arXiv:2611.28382"
+    type: paper
+    location: "https://arxiv.org/abs/2611.28382"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Zeros of p-adic forms"
+    authors:
+      - "D. R. Heath-Brown"
+    id: "arXiv:0805.0534"
+    type: paper
+    location: "https://arxiv.org/abs/0805.0534"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1112/plms/pdp043."
+  - title: "A Note on the Chevalley–Warning Theorems"
+    authors:
+      - "D. R. Heath-Brown"
+    id: "arXiv:1009.3764"
+    type: paper
+    location: "https://arxiv.org/abs/1009.3764"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1070/RM2011v066n02ABEH004744."
+  - title: "Chevalley’s theorem with restricted variables"
+    authors:
+      - "David Brink"
+    id: "doi:10.1007/s00493-011-2504-z"
+    type: paper
+    location: "https://doi.org/10.1007/s00493-011-2504-z"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Polynomials Modulo Composite Numbers: Ax-Katz type theorems for the structure of their solution sets"
+    authors:
+      - "Robert L. Surowka"
+      - "Kenneth W. Regan"
+    id: "arXiv:1404.4852"
+    type: paper
+    location: "https://arxiv.org/abs/1404.4852"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Warning’s Second Theorem with restricted variables"
+    authors:
+      - "Pete L. Clark"
+      - "Aden Forrow"
+      - "John R. Schmitt"
+    id: "arXiv:1404.7793"
+    type: paper
+    location: "https://arxiv.org/abs/1404.7793"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1007/s00493-015-3267-8."
+  - title: "Fattening up Warning's Second Theorem"
+    authors:
+      - "Pete L. Clark"
+    id: "arXiv:1506.06743"
+    type: paper
+    location: "https://arxiv.org/abs/1506.06743"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Published as Warning’s second theorem with relaxed outputs. Journal version at doi:10.1007/s10801-018-0836-0."
+  - title: "On zeros of a polynomial in a finite grid"
+    authors:
+      - "Anurag Bishnoi"
+      - "Pete L. Clark"
+      - "Aditya Potukuchi"
+      - "John R. Schmitt"
+    id: "arXiv:1508.06020"
+    type: paper
+    location: "https://arxiv.org/abs/1508.06020"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1017/S0963548317000566."
+  - title: "A Generalization of the Chevalley-Warning and Ax-Katz Theorems with a View Towards Combinatorial Number Theory"
+    authors:
+      - "David J. Grynkiewicz"
+    id: "arXiv:2208.12895"
+    type: paper
+    location: "https://arxiv.org/abs/2208.12895"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1007/s00493-023-00057-0."
+  - title: "Functional degrees and arithmetic applications II: The Group-Theoretic Prime Ax-Katz Theorem"
+    authors:
+      - "Pete L. Clark"
+      - "Uwe Schauz"
+    id: "arXiv:2305.01304"
+    type: paper
+    location: "https://arxiv.org/abs/2305.01304"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Small solutions to inhomogeneous and homogeneous quadratic congruences modulo prime powers"
+    authors:
+      - "Stephan Baier"
+      - "Arkaprava Bhandari"
+      - "Anup Haldar"
+    id: "arXiv:2406.12758"
+    type: paper
+    location: "https://arxiv.org/abs/2406.12758"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1007/s40993-026-00714-5."
+  - title: "Elementary local representation densities at all primes via lifting recursions"
+    authors:
+      - "Samuel Griffiths"
+    id: "arXiv:2602.21070"
+    type: paper
+    location: "https://arxiv.org/abs/2602.21070"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Pfaffian structures and critical problems in finite symplectic spaces"
+    authors:
+      - "Joseph P. S. Kung"
+    id: "doi:10.1007/BF02558472"
+    type: paper
+    location: "https://doi.org/10.1007/BF02558472"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Alternate modules are subsymplectic"
+    authors:
+      - "Clément Guérin"
+    id: "arXiv:1604.07227"
+    type: paper
+    location: "https://arxiv.org/abs/1604.07227"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Rank-related dimension bounds for subspaces of bilinear forms over finite fields"
+    authors:
+      - "Rod Gow"
+    id: "arXiv:1703.07266"
+    type: paper
+    location: "https://arxiv.org/abs/1703.07266"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "The symmetric representation of lines in PG(𝔽³ ⊗ 𝔽³)"
+    authors:
+      - "Michel Lavrauw"
+      - "Tomasz Popiel"
+    id: "arXiv:1707.07323"
+    type: paper
+    location: "https://arxiv.org/abs/1707.07323"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1016/j.disc.2019.111775."
+  - title: "Connections between rank and dimension for subspaces of bilinear forms"
+    authors:
+      - "Rod Gow"
+    id: "arXiv:1801.07529"
+    type: paper
+    location: "https://arxiv.org/abs/1801.07529"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "On affine spaces of alternating matrices with constant rank"
+    authors:
+      - "Clément de Seguins Pazzis"
+    id: "arXiv:2307.10347"
+    type: paper
+    location: "https://arxiv.org/abs/2307.10347"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1080/03081087.2024.2356827."
+  - title: "Spaces of matrices with few eigenvalues (II)"
+    authors:
+      - "Clément de Seguins Pazzis"
+    id: "arXiv:2605.05849"
+    type: paper
+    location: "https://arxiv.org/abs/2605.05849"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "The Cooperstein conjecture and additive alternating d-codes"
+    authors:
+      - "Paolo Santonastaso"
+    id: "arXiv:2611.22622"
+    type: paper
+    location: "https://arxiv.org/abs/2611.22622"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "The List-Decoding Size of Reed-Muller Codes"
+    authors:
+      - "Tali Kaufman"
+      - "Shachar Lovett"
+    id: "arXiv:0811.2356"
+    type: paper
+    location: "https://arxiv.org/abs/0811.2356"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "The weight spectrum of two families of Reed-Muller codes"
+    authors:
+      - "Claude Carlet"
+      - "Patrick Solé"
+    id: "arXiv:2301.13497"
+    type: paper
+    location: "https://arxiv.org/abs/2301.13497"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1016/j.disc.2023.113568."
+  - title: "On the Weight Distribution of Weights Less than $2w_{\\min}$ in Polar Codes"
+    authors:
+      - "Zicheng Ye"
+      - "Yuan Li"
+      - "Huazi Zhang"
+      - "Jun Wang"
+      - "Guiying Yan"
+      - "Zhiming Ma"
+    id: "arXiv:2308.10024"
+    type: paper
+    location: "https://arxiv.org/abs/2308.10024"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Journal version at doi:10.1109/TCOMM.2024.3397795."
 related_formalizations: []
 
 status:
@@ -178,10 +464,10 @@ automation:
         hardware: "cloud build VM"
       prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the mathematical content of the two compared statements. The third lower central term of a subgroup S is formalized as the iterated commutator subgroup [[S, S], S] (Mathlib's commutator of subgroups), and C_p x C_p as Multiplicative (ZMod p) x Multiplicative (ZMod p) up to group isomorphism. The identity fibre is the set of maps g : Fin k -> G with FreeGroup.lift g w = 1, and its size is Nat.card of that set; |G|^(k - 1) uses natural-number subtraction under the hypothesis k >= 1. Nothing is claimed for class 4 or more, for third layers that are neither cyclic nor isomorphic to C_p x C_p, or for fibres over elements other than the identity."
+  divergences: "None on the mathematical content of the two compared statements. The third lower central term of a subgroup S is formalized as the iterated commutator subgroup [[S, S], S] (Mathlib's commutator of subgroups), and C_p x C_p as Multiplicative (ZMod p) x Multiplicative (ZMod p) up to group isomorphism. The identity fibre is the set of maps g : Fin k -> G with FreeGroup.lift g w = 1, and its size is Nat.card of that set; |G|^(k - 1) uses natural-number subtraction under the hypothesis k >= 1. Nothing is claimed for class 4 or more, for Sylow third layers that are neither cyclic nor isomorphic to C_p x C_p, or for fibres over elements other than the identity."
 
 review:
   status: agent-reviewed

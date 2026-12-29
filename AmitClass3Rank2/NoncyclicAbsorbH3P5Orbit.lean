@@ -32,8 +32,9 @@ import Mathlib.Tactic.Ring
 Pure-integer (`ℤ`, zero `ℂ`) foundations for Theorem N14 (`p ≥ 5`, `h = 3`, `β(V, K) = 0`):
 - Cayley-Hamilton on `sl₃`, companion conjugation, centralizer size `p³ - 1`, and orbit size;
 - Pure-integer centered counts `HInt`, `NInt` and the projective-line identity;
-- Exact vanishing `HInt M (blockDiag12 μ A₂) = 0`, explicit `countGLZero_N1`, positivity
-  `0 < HInt M J3Mat`, and the `sl₃` trichotomy for `A² ≠ 0` (`5 ≤ p`).
+- For regular elliptic `M`, vanishing of `HInt M (blockDiag12 μ A₂)` when `det(μ I₂ - A₂) ≠ 0`,
+  the count `countGLZero_N1` and positivity of `HInt M J3Mat`. The module also gives the `sl₃`
+  trichotomy for `A² ≠ 0` (`5 ≤ p`).
 -/
 
 public section
@@ -768,7 +769,8 @@ theorem unipRow0_inv (v : Fin 2 → ZMod p) : (unipRow0 v)⁻¹ = unipRow0 (-v) 
   rw [Matrix.mul_apply]
   fin_cases i <;> fin_cases j <;> simp [unipRow0Mat, Fin.sum_univ_three]
 
-/-- **Lemma P5.4 (`H_reducible_eq_zero`):** `H(M, diag(μ, A₂)) = 0` when `det(μ I₂ - A₂) ≠ 0`. -/
+/-- **Lemma P5.4.** The determinant condition separates the scalar block from the other block
+in the orbit count for regular elliptic `M`. -/
 theorem HInt_blockDiag12_eq_zero {M : Matrix (Fin 3) (Fin 3) (ZMod p)} (hM : IsRegElliptic M)
     (μ : ZMod p) (A₂ : Matrix (Fin 2) (Fin 2) (ZMod p))
     (hdet : (μ • (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) - A₂).det ≠ 0) :

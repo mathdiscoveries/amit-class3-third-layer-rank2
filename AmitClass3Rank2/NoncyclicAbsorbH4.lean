@@ -16,9 +16,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Branch 1B: Theorems N12 & N13 (`h = 4`, `(w_eff, mW) = (3, 3)`, all `p ≥ 2`, arbitrary `K`)
 
-Closes `h = alg.conjRank = 4` with `dim W = 3` and `∀ χ ≠ 0, 2 ≤ alg.funcRank χ` for every prime
-`p ≥ 2`, every arity `m ≥ 0`, and arbitrary `K = ker Γ`, entirely in pure-kernel Lean 4 (zero
-`native_decide`, with a finite decision in the binary irreducible case).
+This file starts the case `h = alg.conjRank = 4`, `dim W = 3` and `∀ χ ≠ 0, 2 ≤ alg.funcRank χ`
+for every prime. It proves item 1. Items 2 and 3 describe the subsequent orbit modules and
+`NoncyclicAbsorbH4Close`.
 1. Orbit-free all-prime (`p ≥ 2`) `β(V, K) = 0` closure `partialSplit_h4_zeroK` (including the
    self-contained `p = 2` `inv_t` refinement via `T₀' = span(e₁' + e₂', t_nil)`).
 2. Elementary all-prime (`p ≥ 2`) 5-orbit Kronecker classification (`h4_L2`, `h4_diag`,

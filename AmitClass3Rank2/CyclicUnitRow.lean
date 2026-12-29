@@ -22,8 +22,11 @@ import Mathlib.Tactic.Ring
 /-!
 # Section 22.1: Unit `x`-row at arbitrary rank
 
-When `G` is a finite `p`-group of nilpotency class at most three with cyclic third layer `D`,
-`t ≥ 1` central digits modulo `D ^ e`, and `p ∤ W.b i` for at least one `i`:
+Let `G` be a finite `p`-group of class at most three with cyclic third layer `D` and
+`|D / D ^ e| = p ^ t`, `t ≥ 1`. In items 2, 3 and 5 take a Smith form with `q > 0`, first
+pair exponent `e = p ^ r * u` dividing all pair exponents, and a unit in the `x`-row.
+Items 2 and 3 require `p ∤ u`. In items 2, 3, 5 and 6 assume `p ^ (r + 1) ∣ n`, with
+`n = W.n` for the word bounds and `A₀ = {a ∈ A | a ^ n ∈ D}`.
 
 1. `exists_tripleV_not_mem_pow_p`: some triple `tripleV h3 y₁ z₀ v₀` lies outside `D ^ p`.
 2. `cyclicUnitRow_subcase11`: if `∃ i ≠ 0, ¬ p ∣ W.b i` and `p ^ 3 ≤ |W[p ^ r]|`, then
@@ -31,7 +34,8 @@ When `G` is a finite `p`-group of nilpotency class at most three with cyclic thi
 3. `cyclicUnitRow_subcase12`: if `¬ p ∣ W.b 0`, `∀ i ≠ 0, p ∣ W.b i`, some `tripleV h3 y₀ z₀ y₀`
    lies outside `D ^ p`, and `p ^ 2 ≤ |W[p ^ r]|`, then `FibreBoundWF G h3 W` holds.
 4. `prime_eq_three_of_tripleV_alt`: if `∀ y z, tripleV h3 y z y ∈ D ^ p` and `t ≥ 1`, then `p = 3`.
-5. `cyclicUnitRow_subcase13a`: at `p = 3`, if `∃ a₀ ∈ A₀, ∃ y₀, bracketAV h3 a₀ y₀ ∉ D ^ 3` and
+5. `cyclicUnitRow_subcase13a`: at `p = 3`, assume `0` is the only index with `3 ∤ W.b i`.
+   If `∃ a₀ ∈ A₀, ∃ y₀, bracketAV h3 a₀ y₀ ∉ D ^ 3` and
    `3 ≤ |W[3 ^ r]|`, then `FibreBoundWF G h3 W` holds via `UnitRowShift` and the `y ↦ y⁻¹`
    involution.
 6. `card_torsion_ge_cube_of_alt_ker`: at `p = 3`, if `T₁` is totally alternating and
@@ -161,8 +165,7 @@ private theorem surj_bracketAV_of_not_mem_pow_D (hcyc : IsCyclic (thirdLayer (�
   surj_bracketAV_of_not_mem_pow_Dt hP h3 hcyc
     (not_mem_pow_Dt_of_not_mem_pow_D hP h3 hcyc ht ht_card ha)
 
-/-- **Section 22.1, Subcase 1.1:** if some `i ≠ 0` has `¬ p ∣ W.b i` and `p ^ 3 ≤ |W[p ^ r]|`,
-then `FibreBoundWF G h3 W` holds. -/
+/-- **Section 22.1, Subcase 1.1.** Use the off-zero unit entry for the shift. -/
 theorem cyclicUnitRow_subcase11 (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
     (hsmith : IsSmithForm W q hq diag) (hq_pos : 0 < q)
@@ -373,8 +376,7 @@ theorem cyclicUnitRow_subcase11 (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G))
       ht_card u z₀ (not_mem_pow_Dt_of_not_mem_pow_D hP h3 hcyc ht ht_card
         fun h => hu.2 ((hπ_iff _).mpr h))
 
-/-- **Section 22.1, Subcase 1.2:** if `¬ p ∣ W.b 0`, `∀ i ≠ 0, p ∣ W.b i`, some
-`tripleV h3 y₀ z₀ y₀ ∉ D ^ p`, and `p ^ 2 ≤ |W[p ^ r]|`, then `FibreBoundWF G h3 W` holds. -/
+/-- **Section 22.1, Subcase 1.2.** Use a repeated-endpoint triple for the shift at index `0`. -/
 theorem cyclicUnitRow_subcase12 (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
     (hsmith : IsSmithForm W q hq diag) (hq_pos : 0 < q)
@@ -538,9 +540,7 @@ theorem prime_eq_three_of_tripleV_alt (hcyc : IsCyclic (thirdLayer (⊤ : Subgro
   have hdvd : p ∣ 3 := (ZMod.natCast_eq_zero_iff 3 p).mp h30
   exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp hdvd
 
-/-- **Section 22.1, Subcase 1.3 (first bullet):** at `p = 3`, if `3 ∤ W.b 0`, `∀ i ≠ 0, 3 ∣ W.b i`,
-some `a₀ ∈ A` with `a₀ ^ W.n ∈ D` has `bracketAV h3 a₀ y₀ ∉ D ^ 3`, and `3 ≤ |W[3 ^ r]|`, then
-`FibreBoundWF G h3 W` holds. -/
+/-- **Section 22.1, Subcase 1.3 (first bullet).** Use the pairing with `A₀` and inversion. -/
 theorem cyclicUnitRow_subcase13a (hp3 : p = 3)
     (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G)))
     {m q : ℕ} {hq : 2 * q ≤ m} {diag : Fin q → ℤ} {W : WordForm m}
@@ -875,8 +875,8 @@ theorem card_torsion_ge_cube_of_alt_ker
     have hγ1 : ∀ v, γ v (QuotientGroup.mk' (derivedThirdLayer G) a) = 1 := fun v =>
       (hπ_iff _).mpr (hker a ha_n v)
     exact Prod.ext (hγ1 v₃) (Prod.ext (hγ1 v₁) (hγ1 v₂))
-  -- For any `k ≤ r`, `Φ` factors through `powMonoidHom (p ^ k)` with `(W ^ (p ^ k))[p]` index
-  -- bounded below by `p ^ 3`.
+  -- For `k < r`, `Φ` factors through the `p ^ k` power map.
+  -- The kernel of the `p`-power map on its image has order `|(W ^ (p ^ k))[p]| ≥ p ^ 3`.
   have hstep : ∀ k : ℕ, k < r →
       p ^ 3 * Nat.card (powMonoidHom (p ^ k) : Wg →* Wg).ker ≤
         Nat.card (powMonoidHom (p ^ (k + 1)) : Wg →* Wg).ker := by

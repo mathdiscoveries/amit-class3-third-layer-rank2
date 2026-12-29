@@ -17,7 +17,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FinCases
 
 /-!
-# Case `h = 3` of Eq. (13.1): assembly across all primes `p ≥ 2`
+# Case `h = 3` of Eq. (R13.1) of the appendix: assembly across all primes `p ≥ 2`
 
 Assembles `absorbAlg_density_of_conjRank_three`:
 - `β(V, K) ≠ 0` → `absorbAlg_density_of_conjRank_three_betaK_ne_zero` (`NoncyclicAbsorbH3PartB`);
@@ -34,7 +34,7 @@ namespace AmitClass3Rank2
 
 open Matrix
 
-/-- **Eq. (13.1) for `h = 3` (all primes `p ≥ 2`, arbitrary `K`, `dim W = 3`, `min d(χ) ≥ 2`):**
+/-- **Eq. (R13.1) of the appendix for `h = 3` (all primes `p ≥ 2`, arbitrary `K`, `dim W = 3`, `min d(χ) ≥ 2`):**
 `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
 theorem absorbAlg_density_of_conjRank_three {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]

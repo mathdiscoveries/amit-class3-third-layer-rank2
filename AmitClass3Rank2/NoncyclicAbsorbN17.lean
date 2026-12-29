@@ -18,7 +18,7 @@ For a finite class-`≤ 3` `p`-group with `D = [G', G] ≅ C_p × C_p` and a Smi
 exponent `W.n` absorbs every residual pair, `FibreBoundWF G h3 W` holds for every prime `p`.
 
 1. `conjRank_le_six`, `conjRank_ne_zero`: `1 ≤ h ≤ 6` when `dim W = 3`.
-2. `absorbAlg_density_of_finrank_three`: Eq. (13.1) with density `≥ p ^ (-5)` at
+2. `absorbAlg_density_of_finrank_three`: Eq. (R13.1) of the appendix with density `≥ p ^ (-5)` at
    `dim W = 3`, dispatching Theorem N8 (`h ∈ {1, 2, 5, 6}` or `min d(χ) ≤ 1`), `h = 3` and
    `h = 4`.
 3. `fibreBoundWF_of_noncyclic_absorb`: Theorem N4 and Corollary N17, splitting on
@@ -60,7 +60,7 @@ theorem conjRank_ne_zero {p : ℕ} [Fact p.Prime] {V W : Type*}
     (hle (Submodule.mem_top : ((1, 0) : ZMod p × ZMod p) ∈ ⊤))
   exact one_ne_zero (congrArg Prod.fst h10)
 
-/-- Eq. (13.1) at `dim W = 3` (all `h`, all `p ≥ 2`, arbitrary `K`):
+/-- Eq. (R13.1) of the appendix at `dim W = 3` (all `h`, all `p ≥ 2`, arbitrary `K`):
 `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
 theorem absorbAlg_density_of_finrank_three {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]

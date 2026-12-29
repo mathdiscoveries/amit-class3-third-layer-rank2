@@ -19,10 +19,11 @@ import Mathlib.Tactic.Ring
 /-!
 # Section 11.3: the split-variable scalar density bound
 
-`card_zeros_cubic_linear_split_ge` bounds from below the number of zeros of
-`C(s, u) + ∑ i, X i * (a i + L i (s, u))` modulo `p ^ t`, where the cubic form `C` vanishes on the
-`s`-variables alone and every coefficient of degree at least two in the `u`-variables is divisible
-by `p ^ (t - b)`. The proof is an induction on `t - b` that combines `card_zeros_cubic_linear_ge`,
+For `1 ≤ t`, `b ≤ t` and `t + b ≤ rW` in `ℕ`, `card_zeros_cubic_linear_split_ge` gives zero
+density at least `p ^ (-(t + rW))` modulo `p ^ t` for `C(s,u) + ∑ i, X i * (a i + L i (s,u))`.
+Each `L i` is homogeneous linear. The integral cubic form `C` has no pure `s` terms and every
+coefficient of `u`-degree at least two is divisible by `p ^ (t-b)`. The induction on `t-b`
+combines `card_zeros_cubic_linear_ge`,
 `card_zeros_of_affine_nonzero`, `coeff_dvd_of_quad_subspace`, `card_le_mul_card_support` and
 `exists_lift_pow`.
 -/

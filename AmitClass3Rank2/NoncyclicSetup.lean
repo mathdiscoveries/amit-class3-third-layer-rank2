@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Foundations for elementary abelian rank-two third layer `D ≅ C_p × C_p`
 
 Sets up the `𝔽_p`-linear algebra infrastructure shared across all noncyclic `D ≅ C_p × C_p`
-branches (§§13, 23–27):
+branches (§§R13, 23–27):
 
 1. `ModPVec p M`: the quotient `M ⧸ M ^ p` equipped with its canonical `ZMod p`-vector space
    structure, universal linear lift `ModPVec.liftLinear`, and cardinality/finrank identities.

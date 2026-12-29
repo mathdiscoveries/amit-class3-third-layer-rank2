@@ -28,9 +28,9 @@ universally across all branches in `NoncyclicWeffOne`):
 
 1. `zpow_mul_mod_thirdLayer`: class-two collection `(x * y) ^ n ≡ x ^ n * y ^ n * [y, x] ^ C(n,2)`
    modulo `D = thirdLayer ⊤`.
-2. `fibreBoundWF_of_unit_pair_isotropic`: generalized expanded-slice bound (Theorem N10) for any
-   `β`-isotropic subgroup `H ≥ A` and density bound `|G| ≤ K * #{g | [g, A] = D}` with
-   `K * |A| ≤ |H|`, immediately closing all odd primes `p ≥ 3` via Corollary N10a (`K = p`).
+2. `fibreBoundWF_of_unit_pair_of_good_le_p` (Theorem N10) uses `|G| ≤ p * #{g | [g, A] = D}`
+   for a Smith form with a unit leading pair and `p ∣ W.n`. For nontrivial `G` the proof constructs
+   `H` with `[H : A] = p`. Corollary N10a gives the density bound for odd primes when `w_eff ≥ 2`.
 3. `fibreBoundWF_of_unit_pair_two`: Section 25.2 binary quadratic count (`4 ≤ I * M`, `4 ρ ≥ 1`),
    closing `p = 2` for all arities and exponents when `w_eff ≥ 2`.
 4. `fibreBoundWF_of_noncyclic_unit_pair`: unified Branch 2 entry point for all primes `p ≥ 2`.

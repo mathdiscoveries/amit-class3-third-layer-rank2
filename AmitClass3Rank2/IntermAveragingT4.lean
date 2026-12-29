@@ -25,7 +25,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Branch 3, §27.5: Four-forms averaging theorem (`s = 5`, `t = 4`, `4 ≤ m`, all `p ≥ 2`)
+# Branch 3, appendix §27.4: Four-forms averaging theorem (`s = 5`, `t = 4`, `4 ≤ m`, all `p ≥ 2`)
 
 Completes the binary `r₀ ∈ {0, 1}` branches and assembles `avg_four_forms_five` across all primes
 `p ≥ 2`: for any spanning alternating `β : L →ₗ L →ₗ P` with `dim L = 5`, `dim P = 4`, and
@@ -1370,8 +1370,8 @@ private theorem avg_four_forms_five_bin_r0 {L P : Type*}
         _ ≤ ∑ uv : ZMod 2 × ZMod 2, ∑ z : H₀, wt (eS (uv, z)) :=
             Finset.sum_le_univ_sum_of_nonneg fun _ => Nat.zero_le _
 
-/-- Four-forms averaging lemma for `s = 5, t = 4, m ≥ 4`, all primes `p ≥ 2` (`Intermediate.md`
-§27.5). -/
+/-- Four-forms averaging lemma for `s = 5, t = 4, m ≥ 4`, all primes `p ≥ 2` (appendix
+§27.4). -/
 theorem avg_four_forms_five {p : ℕ} [Fact p.Prime] {L P : Type*}
     [AddCommGroup L] [Module (ZMod p) L] [Finite L]
     [AddCommGroup P] [Module (ZMod p) P] [Finite P]

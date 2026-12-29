@@ -32,12 +32,12 @@ Let `G` be a finite `p`-group of nilpotency class at most three with cyclic thir
 2. `rankTwoW_slice_abstract`: opaque-group slice count reducing a fixed `(s, u_mod)` slice
    to `RankTwoWCore.card_zeros_of_quad_and_shift`.
 3. `rankTwoW_divisible_row_fixed_y`: Sections 20.3–20.4 fixed-`y` density bound
-   `p ^ (2 * h + j) * |E|` via `RankTwoWSelect.rankTwoW_action_basis` and
+   `(p ^ (2 * h + j) * |E|)⁻¹` via `RankTwoWSelect.rankTwoW_action_basis` and
    `RankTwoWCore.card_image_ker_mod_pow_ge`.
 4. `rankTwoW_divisible_row`: full Sections 20.3–20.4 divisible-`x`-row bound via
    `OneDigitTarget.fibreBoundWF_of_oneDigit_poly`.
 5. `fibreBoundWF_of_rank_two_W`: full Section 20 theorem dispatching absorbed pairs (§11),
-   unit pairs (§15), cyclic action (§15), one central digit (§17), central pairs (§18),
+   unit pairs (§15), cyclic action (§16), one central digit (§17), central pairs (§18),
    unit `x`-row (§20.2), and divisible `x`-row (§§20.3–20.4).
 -/
 

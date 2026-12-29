@@ -61,7 +61,7 @@ theorem forall_fin_three {P : Fin 3 → Prop} : (∀ i, P i) ↔ P 0 ∧ P 1 ∧
     fin_cases i
     exacts [h0, h1, h2]⟩
 
-/-- `ℓ β` of two frame vectors (no `K` part) in the pair basis `β(eᵢ, eⱼ)`, `i < j`. -/
+/-- Expand `ℓ β` of two frame vectors with zero `K` part in terms of `ℓ (β(eᵢ, eⱼ))` for `i < j`. -/
 theorem lin_β_gv_zero (alg : AbsorbAlg p V W) (e : Fin 4 → V) (ℓ : W →ₗ[ZMod p] ZMod p)
     (x₁ x₂ : Fin 4 → ZMod p) :
     ℓ (alg.β (gv e x₁ 0) (gv e x₂ 0)) =

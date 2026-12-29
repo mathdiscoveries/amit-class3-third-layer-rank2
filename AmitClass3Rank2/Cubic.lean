@@ -27,9 +27,8 @@ expansion is unavailable there, and Euler's identity `⟪x, ∇F x⟫ = 3 • F 
 `3`-torsion we cannot afford, so the identity is proved by reducing to a monomial `c * x i * x j
 * x k` of degree three, where it is a polynomial identity in six ring elements.
 
-The consequence used downstream is `eval_add_eq_zero_of_pderiv`: the singular zeros of a
-homogeneous cubic are closed under addition, which is what makes the locus of singular zeros a
-subspace.
+`eval_add_eq_zero_of_pderiv` says that the sum of two singular zeros of a homogeneous cubic is a
+zero. When every zero is singular, this gives closure of the zero set under addition.
 -/
 
 public section
@@ -121,8 +120,7 @@ theorem eval_add_of_isHomogeneous_three {F : MvPolynomial (Fin N) R} (hF : F.IsH
     rw [hmono]
     exact eval_add_triple _ i j k u v
 
-/-- The singular zeros of a homogeneous cubic are closed under addition: this is what turns the
-locus of singular zeros into a subspace, at every prime. -/
+/-- The sum of two singular zeros of a homogeneous cubic is a zero. -/
 theorem eval_add_eq_zero_of_pderiv {F : MvPolynomial (Fin N) R} (hF : F.IsHomogeneous 3)
     {u v : Fin N → R} (hu : eval u F = 0) (hv : eval v F = 0)
     (hgu : ∀ i, eval u (pderiv i F) = 0) (hgv : ∀ i, eval v (pderiv i F) = 0) :

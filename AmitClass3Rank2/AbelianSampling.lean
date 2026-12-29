@@ -35,9 +35,10 @@ integral polynomial zero-counting theorems (`ScalarDensity`, `QuadraticLift`, `S
    - `card_hom_zmod_pow_eq_card_torsion`: `|Hom(W, ZMod (p ^ t))| = |W[p ^ t]|`.
    - `exists_cyclic_direct_factor_of_exp`: splits a maximal-order cyclic direct factor `⟨δ⟩ ⊕ P₀`.
 3. **Generator sampling & polynomial conversion:**
-   - `genHom`: surjective homomorphism `Multiplicative (Fin N → ZMod m) →* H` from any spanning list.
-   - `linPoly`, `bilinRow`, `quadPoly`, `cubicPoly`: homogeneous integral polynomials of degrees
-     `1`, `1`, `2`, `3` representing linear, bilinear, and trilinear maps on `H` into `ZMod (p ^ t)`.
+   - `genHom` maps `Multiplicative (Fin N → ZMod m)` onto the abelian group `H` when `m ≠ 0`
+     and the list `g` generates `H` with `g i ^ m = 1` for each `i`.
+   - `linPoly`, `quadPoly`, `cubicPoly` give homogeneous integral polynomials of degrees
+     `1`, `2`, `3` for linear maps and the diagonal evaluations of bilinear and trilinear maps.
 -/
 
 public section
@@ -501,8 +502,8 @@ theorem card_hom_zmod_pow_eq_card_torsion {p : ℕ} [Fact p.Prime] {W : Type*} [
   rw [hfactor1, hfactor2, hcard_tor t a, hcard_tor a t, min_comm]
 
 /-- In a finite abelian `p`-group `P` of exact exponent `p ^ t` (`t ≥ 1`), split off a cyclic
-direct factor `⟨δ⟩` of order `p ^ t`: `P = ⟨δ⟩ ⊕ P₀` with `exp P₀ = p ^ b`, `b ≤ t`, and
-`p ^ (t + b) ≤ |P|`. -/
+direct factor `⟨δ⟩` of order `p ^ t` with complement `P₀` of exponent dividing `p ^ b`,
+where `b ≤ t` and `p ^ (t + b) ≤ |P|`. -/
 theorem exists_cyclic_direct_factor_of_exp {p : ℕ} [Fact p.Prime] {P : Type*} [CommGroup P]
     [Finite P] (hP : IsPGroup p P) {t : ℕ} (ht : 1 ≤ t)
     (hexp : ∀ x : P, x ^ (p ^ t) = 1) (hnontriv : ∃ x : P, x ^ (p ^ (t - 1)) ≠ 1) :
@@ -623,7 +624,7 @@ theorem exists_cyclic_direct_factor_of_exp {p : ℕ} [Fact p.Prime] {P : Type*} 
 
 /-! ### 3. Generator sampling and polynomial conversion -/
 
-/-- The homomorphism `Multiplicative (ZMod m) →* H` sending `1` to `g` when `g ^ m = 1`. -/
+/-- For `m ≠ 0` and `g ^ m = 1`, this homomorphism sends `ofAdd (1 : ZMod m)` to `g`. -/
 @[expose] def zpowModHom {H : Type*} [CommGroup H] {m : ℕ} [NeZero m] (g : H) (hg : g ^ m = 1) :
     Multiplicative (ZMod m) →* H where
   toFun x := g ^ (toAdd x).val
@@ -665,8 +666,9 @@ theorem genHom_surjective_of_closure_eq_top {H : Type*} [CommGroup H] {N m : ℕ
     · intro j _ hji; simp [hji]
     · intro h; exact absurd (Finset.mem_univ i) h
 
-/-- Every finite commutative `p`-group admits a surjective generator homomorphism from
-`Multiplicative (Fin N → ZMod (p ^ E))` for any `E ≥ t` with `p ^ E` killing `H`. -/
+/-- For each `t`, every finite commutative `p`-group `H` admits a surjective generator
+homomorphism from `Multiplicative (Fin N → ZMod (p ^ E))` for some `N` and some `E ≥ t`
+with `p ^ E` killing `H`. -/
 theorem exists_surjective_genHom {p : ℕ} [Fact p.Prime] {H : Type*} [CommGroup H] [Fintype H]
     (hH : IsPGroup p H) (t : ℕ) :
     ∃ (N E : ℕ) (_hle : t ≤ E) (g : Fin N → H) (hg : ∀ i, g i ^ (p ^ E) = 1),
@@ -743,7 +745,7 @@ theorem eval_linPoly_prod {H : Type*} [CommGroup H] {N m : ℕ} [NeZero m]
   rw [map_pow, toAdd_pow, nsmul_eq_mul, ZMod.natCast_zmod_val, map_mul, map_C, map_X, eval_mul,
     eval_C, eval_X, eq_intCast, Int.cast_natCast, ZMod.natCast_zmod_val, mul_comm]
 
-/-- The quadratic polynomial is linear in its first slot: expand along the first variable. -/
+/-- Expand the first argument of `B` to evaluate its diagonal quadratic polynomial. -/
 theorem evalMod_quadPoly {H : Type*} [CommGroup H] {N m : ℕ}
     (B : H →* H →* Multiplicative (ZMod m)) (g : Fin N → H) (z : Fin N → ZMod m) :
     evalMod m z (quadPoly B g) = ∑ i : Fin N, z i * evalMod m z (linPoly (B (g i)) g) := by
@@ -752,7 +754,7 @@ theorem evalMod_quadPoly {H : Type*} [CommGroup H] {N m : ℕ}
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- The cubic polynomial is linear in its first slot: expand along the first variable. -/
+/-- Expand the first argument of `T` to evaluate its diagonal cubic polynomial. -/
 theorem evalMod_cubicPoly {H : Type*} [CommGroup H] {N m : ℕ}
     (T : H →* H →* H →* Multiplicative (ZMod m)) (g : Fin N → H) (z : Fin N → ZMod m) :
     evalMod m z (cubicPoly T g) = ∑ i : Fin N, z i * evalMod m z (quadPoly (T (g i)) g) := by

@@ -29,7 +29,7 @@ for any spanning alternating bilinear map `β : L →ₗ L →ₗ P` with `4 ≤
 `3 ≤ m`, there exists a valid contraction weight function `wt : L → ℕ` with
 `p ^ (dim L + 7) ≤ ∑ y, wt y`.
 
-Also exports the rank-1 pencil dichotomy `two_rank1_pencils_common_ker_or_line` reused by §27.5.
+Also exports the rank-1 pencil dichotomy `two_rank1_pencils_common_ker_or_line` reused in `IntermAveragingT4.lean` for the four-form case of appendix §27.4.
 -/
 
 public section

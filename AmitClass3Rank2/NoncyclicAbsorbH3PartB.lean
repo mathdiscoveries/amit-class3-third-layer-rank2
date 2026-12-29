@@ -2301,7 +2301,7 @@ end PartBIrred3
 section PartBAssembly
 
 /-- **Theorem B9 (`h = 3`, Part B, all primes `p ≥ 2`):**
-When `dim W = 3`, `h = 3`, `∀ χ ≠ 0, d(χ) ≥ 2`, and `β(V, K) ≠ 0`, Eq. (13.1) satisfies
+When `dim W = 3`, `h = 3`, `∀ χ ≠ 0, d(χ) ≥ 2`, and `β(V, K) ≠ 0`, Eq. (R13.1) of the appendix satisfies
 `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
 theorem absorbAlg_density_of_conjRank_three_betaK_ne_zero {p : ℕ} [Fact p.Prime]
     {V W X : Type*}

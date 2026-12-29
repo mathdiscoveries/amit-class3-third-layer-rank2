@@ -34,7 +34,7 @@ abelian rank-two third layer `D = [[G, G], G] ≅ C_p × C_p` (all primes `p ≥
    independent alternating bilinear forms `A₁, A₂ : V × V → K` have a vector `u` where
    `g ↦ (A₁ u g, A₂ u g)` is surjective onto `K × K`. Hence `w_eff ≥ 2` produces `(vB, vu)`
    with `g ↦ Γ₁(vB)(β₁(vu, g))` surjective onto `𝔽_p²`.
-2. `cost_single_pair` (Theorem 23.4(3)): when only the leading pair `(0, 1)` carries a nonzero
+2. `cost_single_pair` (Theorem 23.4(3)). For `r ≥ 1`, when only pair `(0, 1)` may carry a nonzero
    residual commutator exponent (`pʳ ∣ e₀₁`), `b₁ = 0`, `p ∣ b_k` for all spares `k ≥ 2`, and
    `pʳ⁺¹ ∣ n`, sampling `x ∈ H` loses at most `|pʳW| · p ^ 6`.
 3. `fibreBoundWF_interm_unit_row` (§27.1): whenever `w_eff ≥ 2`, `1 ≤ r = v_p(e₀) < min(v_p(n),
@@ -306,7 +306,7 @@ private theorem cubicTailDInE_firstLetter {p : ℕ} {G : Type*} [Group G]
       MonoidHom.one_apply, one_zpow]
 
 /-- **Theorem 23.4(3) (single-pair slice cost `c = 6`).**
-When only the `(0, 1)` pair has nonzero residual commutator exponent (`pʳ ∣ W.e 0 1`),
+For `r ≥ 1`, when only the `(0, 1)` pair may have nonzero residual exponent (`pʳ ∣ W.e 0 1`),
 `W.b 1 = 0`, all spare `x`-row entries satisfy `p ∣ W.b k` (`k ≥ 2`), and `pʳ⁺¹ ∣ W.n`,
 sampling `x ∈ H` loses at most `|pʳW| · p ^ 6`. -/
 theorem cost_single_pair {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [Finite G]

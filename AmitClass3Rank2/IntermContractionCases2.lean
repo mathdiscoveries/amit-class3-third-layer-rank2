@@ -287,8 +287,8 @@ public theorem exists_corank_Q_and_g [Finite G]
     exact congrArg ((fk' k.1 : ZMod p) * ·) (hωC_boxToV b k)
   exact ⟨g, Qfun, fun _ => rfl, hmul_g, hg1, hQ_deg, hQ0, hg_cast_p⟩
 
-/-- Build the mod-`p` indicator polynomial `PSig` of degree `D = t + d + 3δ` whose non-vanishing
-locus `Σ` satisfies `evalBox b = 1 ↔ g b = 0` on every fibre over `Σ`. -/
+/-- Build the mod-`p` indicator polynomial `PSig` of total degree at most `(t + d + 3δ) * (p - 1)`.
+On each fibre over its nonvanishing locus we have `evalBox b = 1 ↔ g b = 0`. -/
 public theorem exists_corank_PSig [Finite G]
     (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G)
     (eD : thirdLayer (⊤ : Subgroup G) ≃* Multiplicative (ZMod p) × Multiplicative (ZMod p))

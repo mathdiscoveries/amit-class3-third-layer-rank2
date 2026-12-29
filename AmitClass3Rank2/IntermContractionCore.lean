@@ -50,8 +50,12 @@ Foundational infrastructure for estimate `(27.2)` ("one unfilled cyclic coordina
 3. `HasPolyDeg` toolbox: `MvPolynomial (Fin K) (ZMod p)` degree tracking, common-zero density,
    regular-point `j₀`-averaging (`j₀ ≥ 1` and `j₀ ≥ 2`), and singular-point degree-drop
    density.
-4. `exists_orderOf_eq_exponent_pgroup`, `zmodPowHom`, `mulPowHom`, `exists_cyclic_compl`:
-   exponent attainment, modular division maps, and splitting `F ≃* C × F₀` when `pF` is cyclic.
+4. `exists_orderOf_eq_exponent_pgroup` gives an element of order equal to the exponent of a
+   finite `p`-group. For `n > 0` and `v ^ n = 1` in an abelian group, `zmodPowHom` sends
+   `ofAdd x` to `v ^ x.val` for `x : ZMod n`. For prime `p`, `mulPowHom` embeds `ZMod (p ^ l)`
+   into `ZMod (p ^ (a + l))` by multiplication by `p ^ a`.
+   For a finite abelian `p`-group `F` with `pF` cyclic and nontrivial,
+   `exists_cyclic_compl_of_pow_p_cyclic` splits off a cyclic direct factor.
 5. `ContrF = E ⧸ (nA · pJ̃)`, `sliceValueContrF`, `card_HSub_fixedY_of_wF` (Lemmas 1.1–1.3):
    exact denominator removal and descent to `Ω × V^(mW - 1)`.
 6. `ContractionCover`, `BoxDomain`, `evalBox`, `card_HSub_fixedY_of_forall_box` (Lemmas 2.1–2.3):
@@ -1500,7 +1504,7 @@ theorem card_HSub_fixedY_of_wF [Finite G] (hP : IsPGroup p G)
   have := Fintype.ofFinite G
   intro yV V I F hbound
   have hm_pos : 0 < mW := by omega
-  -- Step 1: bijection between `{z : H × G^mW | z.2 0 = y ∧ W.eval = 1}` and `H × (I → G)`.
+  -- Step 1 inserts `y` at the first endpoint and restricts both sides to solutions.
   let i0 : Fin mW := ⟨0, hm_pos⟩
   have hcard_I : Fintype.card I = mW - 1 := by
     have h1 := Fintype.card_subtype_compl (fun i : Fin mW => i = i0)
@@ -2982,7 +2986,7 @@ theorem EspaceToPspace_tripV1Espace (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subg
     (ModPVec.mk p (evalBox h3 eD hr hq hq_pos W hpr1_n f cov lam1
       (boxLift cov (by omega) eΩ x)))
 
-/-- **Polynomial factoring and exact degrees on `X` in `F ⧸ pF ≅ E ⧸ pE` (Lemma 2.3):**
+/-- **Polynomial factoring and degree bounds on `X` in `F ⧸ pF ≅ E ⧸ pE` (Lemma 2.3)**
 The mod-`p` projection `ModPVec.mk p ∘ evalBox` factors through `boxModP`, and:
 1. `χ ∘ EspaceToPspace` with `χ(β₊(Λ²S)) = 0` has `HasPolyDeg 1`;
 2. `χ ∘ EspaceToPspace` for any `χ : P →ₗ ZMod p` has `HasPolyDeg 2`;

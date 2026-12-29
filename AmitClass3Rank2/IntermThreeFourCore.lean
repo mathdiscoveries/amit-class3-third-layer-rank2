@@ -340,11 +340,9 @@ theorem exists_cyclic_direct_summand {p : ℕ} [Fact p.Prime] {Y : Type*} [CommG
 
 /-! ### 2. The 3×3 opposite-wedge / adjugate identity over any commutative ring `R` -/
 
-/-- For any `3 × 3` matrix `U` over a commutative ring `R` and any alternating bilinear map
-`B` from `V` to an `R`-module `Y`, changing generators by `e' = Uᵀ · e` transforms the
-opposite-wedge vector `(B(e₁, e₂), B(e₂, e₀), B(e₀, e₁))` by `U.adjugateᵀ` (i.e. `det(U) · U⁻¹`
-when `U` is invertible). Applied to `U⁻¹`, `e' = (U⁻¹)ᵀ · e` transforms the opposite-wedge
-vector by `det(U)⁻¹ · U`! -/
+/-- With the new generators given by the rows of `U` (`e' = U · e`), the opposite-wedge
+column `(w12, w20, w01)` transforms by `U.adjugateᵀ`. For invertible `U` this is
+`det(U) · (U⁻¹)ᵀ`, and using `U⁻¹` instead gives `det(U)⁻¹ · Uᵀ`. -/
 theorem alt_opposite_wedge_transform {R Y : Type*} [CommRing R] [AddCommGroup Y] [Module R Y]
     (U : Matrix (Fin 3) (Fin 3) R) (w01 w12 w20 : Y) :
     let pair (u v : Fin 3 → R) : Y :=
@@ -1027,7 +1025,7 @@ theorem exists_zero_wedge_of_rank2_quot {p : ℕ} [Fact p.Prime] {V Q : Type*}
   have hd_not_all : ¬ ((p : ℤ) ∣ d 0 ∧ (p : ℤ) ∣ d 1 ∧ (p : ℤ) ∣ d 2) := by
     rintro ⟨h0, h1, h2⟩
     choose a ha using fun i : Fin 2 => hmem_span (q i)
-    -- `a * c ≡ I₂ (mod p)`, so `det(a * c) = 1 (mod p)`!
+    -- `a * cᵀ ≡ I₂ (mod p)`, hence `det(a * cᵀ) ≡ 1 (mod p)`.
     have hac : ∀ i k : Fin 2,
         (((∑ j : Fin 3, a i j * c k j : ℤ)) : ZMod p) = if i = k then 1 else 0 := by
       intro i k
@@ -1076,7 +1074,7 @@ theorem exists_zero_wedge_of_rank2_quot {p : ℕ} [Fact p.Prime] {V Q : Type*}
       · subst hik
         rw [show c₂ i = 1 from ite_eq_left rfl, map_one, ite_eq_left rfl]
       · rw [show c₂ k = 0 from ite_eq_right (Ne.symm hik), map_zero, ite_eq_right hik]
-    -- By Cauchy-Binet for `2×3` × `3×2`, `det(a * c) = ∑_{j} (a-minor j) * d j`!
+    -- Cauchy–Binet gives `det(a * cᵀ) = ∑ j, (a-minor j) * d j`.
     have hcb : (∑ j : Fin 3, a 0 j * c 0 j) * (∑ j : Fin 3, a 1 j * c 1 j) -
         (∑ j : Fin 3, a 0 j * c 1 j) * (∑ j : Fin 3, a 1 j * c 0 j) =
         (a 0 1 * a 1 2 - a 0 2 * a 1 1) * d 0 +

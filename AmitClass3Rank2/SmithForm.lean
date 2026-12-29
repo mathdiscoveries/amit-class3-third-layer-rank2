@@ -352,7 +352,7 @@ theorem exists_wordForm_of_commutator {G : Type*} [Group G]
     rw [← heq (g 0) (Fin.tail g), Fin.cons_self_tail]
   rw [hcard]
 
-/-! ### Helper: any function in `tripleSpan` has a `c`-representation -/
+/-! ### In class at most three every function in `tripleClosure G k` has a `c`-representation. -/
 
 private def tripleClosure (G : Type*) [Group G] (k : ℕ) :
     Subgroup ((Fin k → G) → commutator G) :=

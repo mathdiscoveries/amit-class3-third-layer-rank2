@@ -31,7 +31,8 @@ import Mathlib.Tactic.Ring
 Implements the §27.3 four-row construction (Eq. `(27.3)`):
 * `pJInE`, `KSub = nA + pJ̃`, exact `(nA + pJ̃)`-filling via `aToHab` and `v 1 ↦ v 1 * z^p`;
 * `Jtilde`, `QQuot = E ⧸ (J̃ + D + nA)`, elementary `QJSub`, `DPrimePrime`, `JmodpJ`;
-* `J_inter_pY_eq_pJ`: when `s = 4, ρ(y) = 3`, `J / pJ → P` is injective;
+* `mem_DInE_sup_KSub_of_pspace_eq_zero` expresses injectivity of `J / pJ → P` on representatives
+  in the case `s = 4, ρ(y) = 3`, `r ≥ 1` and `pʳ⁺¹ ∣ n`.
 * `cost_four_row_s4_box`: unified fixed-`y`-row box bound with optional saved digit from either
   `β₊(b̄, c̄) = 0` or `Q_target ≤ QQuot` (`p * |Q_target| ≤ |QQuot|`);
 * `cost_four_row_s4_y`: full fixed-`y` bound summed over all `y`-rows;
@@ -600,7 +601,7 @@ theorem mem_DInE_sup_KSub_of_pspace_eq_zero {p : ℕ} [Fact p.Prime] {G : Type*}
       rw [hb_eq]
       exact Submodule.sum_mem _ fun i _ =>
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨i.succ, rfl⟩)
-  -- Define the surjective map `ψ : (Fin 3 → ZMod p) →ₗ ModPVec p (JmodpJ y)`.
+  -- Use `pairToJ` and the three complement vectors to span `ModPVec p (JmodpJ y)`.
   let πK := QuotientGroup.mk' (KSub h3 eD hr hn y)
   let πJ : QJSub h3 eD hr hn y →* JmodpJ h3 eD hr hn y :=
     QuotientGroup.mk' ((DPrimePrime h3 eD hr hn y).subgroupOf (QJSub h3 eD hr hn y))
@@ -660,7 +661,7 @@ theorem mem_DInE_sup_KSub_of_pspace_eq_zero {p : ℕ} [Fact p.Prime] {G : Type*}
     exact (finrank_span_le_card (Set.range gen)).trans (by
       rw [Set.toFinset_range]
       exact Finset.card_image_le.trans (by simp))
-  -- Build linear surjection `toRange : ModPVec p (JmodpJ y) →ₗ range (betaPlus (lspaceMk y))`.
+  -- Build `jLin` into `Pspace` and show its image contains `range (betaPlus (lspaceMk y))`.
   have hP0_K : ∀ k ∈ KSub h3 eD hr hn y, ModPVec.mk p (ESubToPRW p h3 r k) = 0 := fun k hk => by
     obtain ⟨a, ha, j, hj, rfl⟩ := Subgroup.mem_sup.mp hk
     rw [map_mul, ModPVec.mk_mul]

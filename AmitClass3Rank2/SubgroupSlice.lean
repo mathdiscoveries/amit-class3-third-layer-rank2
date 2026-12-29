@@ -22,8 +22,8 @@ hypotheses carry that descent:
 
 Under them this file builds the two homomorphisms the count needs.
 
-1. `powSliceHom` : `x ↦ x ^ n` is a homomorphism `H → A ⧸ D ^ e`, as soon as the correction term
-   `⁅y, x⁆ ^ C(n, 2)` of the class-two power identity lands in `D ^ e`.
+1. `powSliceHom` gives a homomorphism `H → A ⧸ D ^ e` if `x ^ n ∈ A` for every `x ∈ H` and
+   `⁅y, x⁆ ^ C(n, 2) ∈ D ^ e` for all `x,y ∈ H`.
 2. `bracketHV` : `(x, v) ↦ ⁅x, v⁆` is a pairing `H × V → A ⧸ D ^ e`, a homomorphism in each entry.
 
 Both are stated with `D ^ e` seen inside `G`, as `endpointPowerAmbient`, because the hypotheses
@@ -117,8 +117,8 @@ include h3
 
 /-- **The power map on an intermediate subgroup.** If every triple commutator with first entry in
 `H` lies in `D ^ e`, the elements of `H` have class at most two modulo `D ^ e`, so the class-two
-power identity applies: `x ↦ x ^ n` is a homomorphism as soon as its correction term
-`⁅y, x⁆ ^ C(n, 2)` also lies in `D ^ e`. -/
+power identity applies. When `x ^ n ∈ A` on `H` and `⁅y, x⁆ ^ C(n, 2) ∈ D ^ e` for `x,y ∈ H`, the
+power map into `A ⧸ D ^ e` is a homomorphism. -/
 @[expose] def powSliceHom (n : ℤ)
     (htrip : ∀ x ∈ H, ∀ g₁ g₂ : G, ⁅⁅x, g₁⁆, g₂⁆ ∈ endpointPowerAmbient h3 e)
     (hpow : ∀ x ∈ H, x ^ n ∈ commutator G)

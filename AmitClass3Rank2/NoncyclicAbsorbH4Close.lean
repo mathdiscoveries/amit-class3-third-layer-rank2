@@ -14,12 +14,12 @@ public import AmitClass3Rank2.NoncyclicAbsorbH4Orbits
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
-# Case `h = 4` of Eq. (13.1): closing the five orbits
+# Case `h = 4` of Eq. (R13.1) of the appendix: closing the five orbits
 
 `exists_h4NormalForm` puts `Γ(V) ≤ Hom(W, 𝔽_p²)` into one of the five orbit normal forms
 `diag`, `jordan`, `irred c₁ c₂`, `l1m1`, `l2`.  Each orbit module gives either
 `PartialSplit alg 1` or `β(V, K) = 0`; in the second case `partialSplit_h4_zeroK` gives
-`PartialSplit alg 1` directly.  `absorbAlg_density_of_partial_split` then closes Eq. (13.1)
+`PartialSplit alg 1` directly.  `absorbAlg_density_of_partial_split` then closes Eq. (R13.1) of the appendix
 with density `≥ p ^ (-5)`.
 -/
 
@@ -46,7 +46,7 @@ theorem h4_split_of_normalForm {p : ℕ} [Fact p.Prime] {V W : Type*}
   | l1m1 => exact h4_l1m1_split alg he hc hw hW hsep htab
   | l2 => exact h4_l2_split alg hc hw hW htab
 
-/-- Case `h = 4` of Eq. (13.1) (`dim W = 3`, `conjRank = 4`, `d(χ) ≥ 2` for every `χ ≠ 0`,
+/-- Case `h = 4` of Eq. (R13.1) of the appendix (`dim W = 3`, `conjRank = 4`, `d(χ) ≥ 2` for every `χ ≠ 0`,
 all `p ≥ 2`, arbitrary `K`): `PartialSplit alg 1` holds. -/
 theorem partialSplit_of_conjRank_four {p : ℕ} [Fact p.Prime] {V W : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]
@@ -60,7 +60,7 @@ theorem partialSplit_of_conjRank_four {p : ℕ} [Fact p.Prime] {V W : Type*}
   · exact hs
   · exact partialSplit_h4_zeroK alg hW hh4 hd2 hβK
 
-/-- Case `h = 4` of Eq. (13.1): `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
+/-- Case `h = 4` of Eq. (R13.1) of the appendix: `|X × V^m| ≤ p ^ 5 * #{evalAbsorb = 0}`. -/
 theorem absorbAlg_density_of_conjRank_four {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]
     [AddCommGroup W] [Module (ZMod p) W] [Finite W]

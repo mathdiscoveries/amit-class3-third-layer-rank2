@@ -33,8 +33,10 @@ Supporting polynomial and lifting machinery for Section 18 (`CentralPairs`):
 2. `divPolyPow`, `exists_max_pow_dvd`, `card_zeros_of_div_ge`: dividing out the highest common
    power `p ^ a` of the coefficients of an integral polynomial and pulling back zero density
    from `mod p ^ (d - a)` to `mod p ^ d`.
-3. `card_smooth_of_affine_quad_ge`: Section 18.2 smooth-zero density `p ^ (-3)` for a mod-`p`
-   polynomial `∑ y, L_y(s) * Y_y + Q(Y)` with `deg L_y ≤ 2` and homogeneous quadratic `Q`.
+3. In Section 18.2, `card_smooth_of_affine_quad_ge` gives smooth-zero density at least `p ^ (-3)`
+   for `F = ∑ y, L_y(s) * Y_y + Q(Y)` over `ZMod p`, with `deg L_y ≤ 2`, `deg Q ≤ 2`,
+   `Q(0) = 0` and `∇Q(0) = 0`. It requires a smooth zero of `F` and, if `Q ≠ 0`, a coordinate
+   vector that is a smooth zero of `Q`.
 -/
 
 public section

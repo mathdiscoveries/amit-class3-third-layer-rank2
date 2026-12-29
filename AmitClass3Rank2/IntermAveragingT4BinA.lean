@@ -22,7 +22,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Branch 3, §27.5 (`p = 2`, `r₀ ∈ {2, 3}`): Binary four-forms averaging
+# Branch 3, appendix §27.4 (`p = 2`, `r₀ ∈ {2, 3}`): Binary four-forms averaging
 
 Proves `avg_four_forms_five_bin_r3` and `avg_four_forms_five_bin_r2`, covering the `r₀ = 3` and
 `r₀ = 2` restriction-rank branches of the four-forms averaging lemma at `p = 2, s = 5, t = 4`.

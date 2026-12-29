@@ -27,7 +27,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Branch 3, §§27.4–27.5 core: contraction weights, alternating forms, no-rank-2, and slope geometry
+# Branch 3, appendix §27.4 core: contraction weights, alternating forms, no-rank-2, and slope geometry
 
 Pure finite-field linear algebra foundations for the three- and four-forms averaging lemmas:
 
@@ -525,7 +525,7 @@ theorem exists_rank_two_of_dim4_dim3 {p : ℕ} [Fact p.Prime] {L P : Type*}
 
 /-! ### Shared `ρ(y)` / `d(S)` duality and no-rank-2 bounds -/
 
-/-- Dual pullback `χ ↦ χ ∘ β` from `P*` into alternating bilinear forms on `L`. -/
+/-- Dual pullback `χ ↦ χ ∘ β` into bilinear forms on `L`, alternating if `β` is alternating. -/
 @[expose] def pullForm {p : ℕ} [Fact p.Prime] {L P : Type*}
     [AddCommGroup L] [Module (ZMod p) L] [AddCommGroup P] [Module (ZMod p) P]
     (β : L →ₗ[ZMod p] L →ₗ[ZMod p] P) :

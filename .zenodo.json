@@ -64,6 +64,21 @@
       "identifier": "10.1109/TIT.1970.1054545",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.25560/23929",
+      "relation": "references",
+      "resource_type": "publication-thesis"
+    },
+    {
+      "identifier": "10.1007/s00493-011-2504-z",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF02558472",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

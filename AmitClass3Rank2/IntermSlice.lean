@@ -22,14 +22,15 @@ import Mathlib.Tactic.Ring
 /-!
 # Branch 3, §2.1: slice facts on the intermediate subgroup `H`
 
-For `r ≥ 1` and `H = π⁻¹((pʳV)[p])` (Prop N11b, Remark N11c, §23.4, §27.5):
+For a finite `p`-group of class at most three with `D ≅ C_p × C_p`, take `r ≥ 1` and
+`H = π⁻¹((pʳV)[p])` (Prop N11b, Remark N11c, §23.4, §27.5).
 
 * `HSub_comm_A`, `tripleV_HSub_eq_one`: `H` centralizes `A` and kills every triple bracket;
 * `bracket_HSub_HSub_le_D`: `⁅H, H⁆ ≤ D`;
 * `pow_n_mul_HSub`, `pow_n_mem_E`: `x ↦ xⁿ` is a homomorphism on `H` landing in `E = pʳA · D`
   whenever `pʳ⁺¹ ∣ n`;
-* `fibreBoundWF_of_HSub_cost`: the slice reduction; a count on `H × G ^ m` that loses at most
-  `p ^ c` with `c ≤ m + s + 2` against `|pʳW|` gives the fibre bound;
+* `fibreBoundWF_of_HSub_cost` reduces the problem to a count on `H × G ^ mW` with cost at most
+  `|pʳW| * p ^ c` for `c ≤ mI + sI + 2`, where `mI = log_p |W[pʳ]|` and `mW` counts tail letters.
 * `ESubToPRW`, `Espace`, `EspaceToPspace`, `card_Espace`, `finrank_Espace`, `card_pESub_mul`:
   the exact sequence `0 → D ⧸ (D ⊓ pE) → E ⧸ pE → P → 0` and its cardinalities;
 * `powNHomH`, `bracketHE`, `pairPowE`, `sliceValueHabE`, `eval_HSub_eq_sliceValueHabE`:
@@ -196,9 +197,9 @@ theorem pow_n_mem_E {p : ℕ} {G : Type*} [Group G]
 
 /-! ### The slice reduction -/
 
-/-- **The slice reduction (Prop N11b).** Restricting the first letter to `H` loses nothing: if the
-inputs `(x, y) ∈ H × G ^ m` with `w(x, y) = 1` number at least `|G| ^ m |H| / (|pʳW| p ^ c)`
-with `c ≤ m + s + 2`, then `|H| = |pʳW| p ^ (m + s + 2)` turns this into the fibre bound. -/
+/-- **The slice reduction (Prop N11b).** Apply `card_HSub` to pay the cost of restricting the
+first letter to `H`. The exponent in `|H| = |pʳW| * p ^ (mI + sI + 2)` uses the torsion
+parameter `mI`, independently of the number `mW` of tail letters. -/
 theorem fibreBoundWF_of_HSub_cost {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [Finite G]
     (hP : IsPGroup p G) (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G)
     (eD : thirdLayer (⊤ : Subgroup G) ≃* Multiplicative (ZMod p) × Multiplicative (ZMod p))

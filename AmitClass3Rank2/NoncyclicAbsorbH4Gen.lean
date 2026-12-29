@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 Every Section 3 rule (`orbits/SECTION3-PLAN.md`) builds `PartialSplit alg 1` from explicit
 generators `gᵢ = ∑ⱼ xᵢⱼ eⱼ + uᵢ` (`e` a basis of a complement of `K = ker Γ`, `uᵢ ∈ K`), with
-exactly one of `T₀`, `S₀` containing `K`. This module proves the rule-independent parts:
+`K` added to one span to form `T₀` or `S₀`. This module proves the rule-independent parts:
 
 * `isCompl_span_range_of_gens`, `isCompl_span_range_sup_of_gens`: the complement condition
   from a generator count and a spanning check;
@@ -47,7 +47,7 @@ section H4GenCompl
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]
 
-/-- Complement from generators: if `span e` complements `N`, `#t + #s = #e` and every `eᵢ` lies
+/-- If `e` is linearly independent, `span e` complements `N`, `#t + #s = #e` and every `eᵢ` lies
 in `span t ⊔ (span s ⊔ N)`, then `span t` complements `span s ⊔ N`. -/
 theorem isCompl_span_range_of_gens {n : ℕ} {e : Fin n → V} {N : Submodule K V}
     (he : LinearIndependent K e) (hc : IsCompl (Submodule.span K (Set.range e)) N)

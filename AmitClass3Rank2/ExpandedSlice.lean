@@ -23,13 +23,14 @@ When a class-at-most-three finite `p`-group `G` has cyclic third layer `D = [[G,
 Smith-normal-form word `W` has `p ∣ W.n` and a unit leading residual pair `¬ p ∣ diag 0`, the
 identity fibre has size at least `|G| ^ m`:
 
-1. Choose a subgroup `C ≤ G / A` of order `p` and let `H = π_A⁻¹(C) ≤ G` (order `p * |A|`).
+1. For `|G| = 1` the unique tuple works. Otherwise choose a subgroup `C ≤ G / A` of order `p`
+   and let `H` be its preimage, of order `p * |A|`.
 2. Because `C` is cyclic, `[H, H] ≤ D`, so `x ↦ x ^ W.n mod D` is a homomorphism `H →* A / D`.
 3. Fixing the non-second-endpoint letters `u`, `(x, v) ↦ W(x, u, v) mod D` is a homomorphism
    `H × G ^ q →* A / D`, so at least `|H| * |G| ^ q / |A / D|` inputs land in `D`.
-4. For `u₀` with `[u₀, A] = D` (a fraction at least `(p - 1) / p` of `G` when `D ≠ 1`, and `1`
-   when `D = 1`), shifting `v₀ ↦ v₀ * a` (`a ∈ A`) fills `D` uniformly via `[u₀, a] ^ diag 0`.
-5. Summing over good `u` yields `p * #{good u₀} * |G| ^ (m - 1) ≥ (p - 1) * |G| ^ m ≥ |G| ^ m`.
+4. A fraction at least `1 / p` of `u₀` satisfy `[u₀, A] = D`. For such `u₀`, shifting
+   `v₀ ↦ v₀ * a` (`a ∈ A`) fills `D` uniformly via `[u₀, a] ^ diag 0`.
+5. Summing over good `u` and using `p * #{good u₀} ≥ |G|` gives at least `|G| ^ m` solutions.
 -/
 
 public section
@@ -132,8 +133,8 @@ end DerivedIdentities
 /-! ### Good first-endpoint count for cyclic `D` -/
 
 open Classical in
-/-- When `D = thirdLayer ⊤` is a cyclic finite `p`-group, at least `(p - 1) / p` of elements
-`u ∈ G` satisfy `(rightBracketHom h3 u).range = ⊤`, i.e., `[u, A] = D`. -/
+/-- For cyclic `D` in this finite `p`-group, at least `1 / p` of elements `u ∈ G` satisfy
+`(rightBracketHom h3 u).range = ⊤`. -/
 theorem card_good_first_endpoint {p : ℕ} [Fact p.Prime] {G : Type*} [Group G] [Fintype G]
     (hP : IsPGroup p G) (h3 : thirdLayer (⊤ : Subgroup G) ≤ Subgroup.center G)
     (hcyc : IsCyclic (thirdLayer (⊤ : Subgroup G))) :

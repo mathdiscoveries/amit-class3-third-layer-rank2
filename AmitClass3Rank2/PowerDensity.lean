@@ -17,9 +17,10 @@ import Mathlib.Tactic.Ring
 /-!
 # Solutions of `a ^ n * (linear tail) * (cubic tail) = 1` in finite abelian `p`-groups
 
-Let `A`, `D`, `V` be finite abelian `p`-groups with `D ≤ A` cyclic, `β : A → V → D` a pairing that
-vanishes on `D`, and `τ : V → V → V → D` an alternating trilinear map satisfying the Jacobi
-identity whose values are values of `β`. Sections 11.1 to 11.3 bound the number of solutions
+Let `A`, `D`, `V` be finite abelian `p`-groups with `D ≤ A` cyclic. Let `β : A → V → D` be a
+bilinear pairing vanishing on `D` with values generating `D`. Let `τ : V → V → V → D` be
+trilinear, alternating in the first two arguments and satisfying the Jacobi identity. Assume
+`∀ x y, ∃ a, ∀ w, τ x y w = β a w`. Sections 11.1 to 11.3 bound the number of solutions
 `(a, v) ∈ A × V ^ m` of
 
   `a ^ n * ∏ i, β a (v i) ^ b i * ∏ r l s, τ (v r) (v l) (v s) ^ c r l s = 1`
@@ -28,8 +29,10 @@ from below by `|V| ^ m`.
 
 1. `card_solutions_of_density`: a density bound modulo the `n`-th powers of `D`, on the subgroup of
    those `a` with `a ^ n ∈ D`, gives a bound for exact solutions on all of `A`.
-2. `exists_split_of_pairing`: a pairing `V → W → ZMod (p ^ t)` of exponent exactly `p ^ t` splits
-   off a cyclic factor of `V`, and the complement has bounded exponent on the pairing.
+2. For finite abelian `p`-groups `V, W` and a pairing `Γ : V → W → ZMod (p ^ t)` of exponent
+   `p ^ t` with `t ≥ 1`, `exists_split_of_pairing` splits off a cyclic factor in `Γ.range`.
+   Lifting gives `y₀` and `U ≤ V` generating `V`, with `Γ(U, W)` killed by `p ^ b` for some
+   `b ≤ t` such that `p ^ (t + b) ≤ |W[p ^ t]|`.
 3. `card_zeros_power_tail_ge`: the bound `|V| ^ m`.
 -/
 

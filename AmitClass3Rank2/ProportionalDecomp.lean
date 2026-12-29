@@ -32,15 +32,15 @@ on a finite abelian `p`-group `V` (`T₁ = T mod p ≠ 0`) and a cubic coefficie
 singletons:
 
 1. `divP` / `divP_add` / `divP_int_mul` / `divP_eq_zero_iff`: exact `p ^ a`-division modulo `p`.
-2. `RMap`, `PMap`, `contentR`, `R0`, `P0`, `kerLast`: normalized repeated-slot form `R₀`
+2. `rMap`, `pMap`, `contentR`, `r0Map`, `p0Map`, `kerLast`: normalized repeated-slot form `R₀`
    (with `contentR = 0` at `p = 2` and at `rank Γ₁ = 1`), `R₀`-shift identity, avoiding `K`,
    killing the reverse value, and `rank_one_struct` (`T₁ = (γ ∧ ξ) ⊗ γ`).
-3. Canonical block decomposition `cubicEval = B0Eval + CremEval` separating `B₀` terms
+3. Canonical block decomposition `cubicEval = b0Eval + cremEval` separating `B₀` terms
    `T(u_k, v_k, z)` from canonical 2-block (`R`, `Q₂`) and 3-block (`e₁ T(x,y,z) + e₂ T(y,z,x)`)
-   terms, together with `propVal` (`0 ≤ propVal ≤ t`) and proportional evaluation `C0_eval`.
-4. `IsPolyMap` instances for `R₀` (degree 3, 2, 1) and normalized 3-block tensors, plus the
-   exact coordinate polynomial bridge `exists_coord_polys_of_propVal` feeding
-   `QuadraticLift.card_zeros_proportional_loop_ge` in `CyclicComplete.lean`.
+   terms, together with `propVal` (`0 ≤ propVal ≤ t`) and proportional evaluation `c0Eval_propVec`.
+4. `IsPolyMap` bounds for `R₀`, trilinearity of normalized three-block tensors, and
+   `exists_crem_poly_of_propVal` for the application of `card_zeros_proportional_loop_ge` in
+   `ProportionalCount.lean`.
 -/
 
 public section
@@ -786,9 +786,8 @@ theorem exists_r0Map_kill_rev_avoid_K [Fact p.Prime] [Finite V] (ht : 1 ≤ t)
   · rw [r0Map_shift T hself hc, Int.cast_natCast, ZMod.natCast_zmod_val]
     simp [lam, hx₀_ne]
 
-/-- **Rank-1 `Γ₁` structure (`|V / K| = p`):** `T₁(x, y, z) = (γ(x) ξ(y) - ξ(x) γ(y)) γ(z)`
-with `(γ, ξ)` surjective, `contentR T = 0`, and any `p ^ a`-divisible 3-block combination
-`e₁ T(x, y, z) + e₂ T(y, z, x)` forces `p ^ a ∣ e₁` and `p ^ a ∣ e₂`. -/
+/-- Use the rank-one description of `T₁` to detect divisibility by `p ^ a` of both three-block
+coefficients when `a ≤ t`. -/
 theorem rank_one_struct [Fact p.Prime] [Finite V] (ht : 1 ≤ t)
     (T : V →* V →* V →* Multiplicative (ZMod (p ^ t)))
     (hself : ∀ x z, T x x z = 1) (hjac : ∀ x y z, T x y z * T y z x * T z x y = 1)
@@ -2021,7 +2020,7 @@ noncomputable def pairFormA (T : V →* V →* V →* Multiplicative (ZMod (p ^ 
     (u₁ u₂ v₁ v₂ : ZMod p) : ZMod p :=
   u₁ * quadBlk T hq c a (pairU hq i) j v₁ v₂ + u₂ * quadBlk T hq c a (pairV hq i) j v₁ v₂
 
-/-- Normalized 3-block trilinear map `G_{x, y, z} : V → V → V → ZMod p`. -/
+/-- Normalized three-block function, trilinear under the hypotheses of `norm3Map_trilin`. -/
 @[expose] def norm3Map (T : V →* V →* V →* Multiplicative (ZMod (p ^ t)))
     (c : Fin m → Fin m → Fin m → ℤ) (a : ℕ) (x y z : Fin m) (X Y Z : V) : ZMod p :=
   divP p a ((e1Coeff c x y z : ZMod (p ^ t)) * tAdd T X Y Z +
@@ -2527,7 +2526,8 @@ theorem isPolyMap_r0Map_prod [Fact p.Prime] (T : V →* V →* V →* Multiplica
   exact IsPolyMap.diag (k := 2) B fun a =>
     (isPolyMap_r0Map_right T hc a.1).comp (MonoidHom.snd V V)
 
-/-- `norm3Map` is trilinear in `(X, Y, Z)` when `PropDivisible` holds at `a < t`. -/
+/-- For strictly increasing block indices, `norm3Map` is trilinear in `(X,Y,Z)` under
+`PropDivisible` at `a < t`. -/
 theorem norm3Map_trilin [Fact p.Prime] {T : V →* V →* V →* Multiplicative (ZMod (p ^ t))}
     {hq : 2 * q ≤ m} {c : Fin m → Fin m → Fin m → ℤ} {a : ℕ} (ha : a < t)
     (hdiv : PropDivisible T hq c a) {x y z : Fin m}
@@ -2579,7 +2579,7 @@ theorem norm3Map_trilin [Fact p.Prime] {T : V →* V →* V →* Multiplicative 
 /-- Expand a trilinear map `F : V → V → V → ZMod (p ^ t)` (whose values are all divisible by
 `p ^ a`) along an affine homomorphism `t ↦ (a₀ * ∏ t_i a_i, b₀ * ∏ t_i b_i, c₀ * ∏ t_i c_i)`
 into an integral polynomial of degree at most `3` whose `p ^ a`-multiple matches `F` mod `p ^ t`
-and whose reduction mod `p` matches `divP p a ∘ F`. -/
+and whose reduction mod `p` matches `divP p a ∘ F` when `a < t`. -/
 theorem poly_of_trilin_div [Fact p.Prime] {N : ℕ} {a : ℕ} (ha : a ≤ t)
     (F : V → V → V → ZMod (p ^ t))
     (hF1 : ∀ x₁ x₂ y z, F (x₁ * x₂) y z = F x₁ y z + F x₂ y z)
@@ -2783,7 +2783,7 @@ theorem poly_of_trilin_div [Fact p.Prime] {N : ℕ} {a : ℕ} (ha : a ≤ t)
 
 /-- Expand a `2`-block `d • R(u, v)` term (whose values are divisible by `p ^ a`) into an
 integral polynomial of degree at most `3` whose `p ^ a`-multiple matches `d • R` mod `p ^ t`,
-whose reduction mod `p` matches `divP p a ∘ (d • R)`, and which has zero pure-`i₀` degree-3 term
+whose reduction mod `p` matches `divP p a ∘ (d • R)` when `a < t`, with zero pure-`i₀` cubic term
 whenever `u i₀ = 1 ∨ v i₀ = 1`. -/
 theorem poly_of_rMap_div [Fact p.Prime] {N : ℕ} {a : ℕ} (ha : a ≤ t)
     (T : V →* V →* V →* Multiplicative (ZMod (p ^ t))) (d : ℤ)
@@ -3593,7 +3593,7 @@ theorem exists_crem_poly_of_propVal [Fact p.Prime] (ht : 1 ≤ t)
 /-- **Coordinate derivative extraction on axis `0` (valid at all primes, including `p = 2`):**
 If `C_poly : MvPolynomial (Fin N) ℤ` (`hN : 1 ≤ N`) has zero pure-axis-`0` coefficient of degree
 `≥ 3`, quadratic coefficient `(C_poly.coeff (single 0 2) : ZMod p) = a₂`, and evaluates on
-`s • e₀` (`s ∈ {0, 1}`) to `a₀` and `a₀ + a₁ + a₂`, then `evalMod p 0 C_poly = a₀` and
+`s • e₀` to `a₀ + a₁ * s + a₂ * s ^ 2` for all `s : ZMod p`, then `evalMod p 0 C_poly = a₀` and
 `evalMod p 0 (pderiv ⟨0, hN⟩ C_poly) = a₁`. -/
 theorem eval_and_pderiv_axis0_of_quad {N : ℕ} (hN : 1 ≤ N)
     (C_poly : MvPolynomial (Fin N) ℤ)

@@ -25,10 +25,10 @@ import Mathlib.Tactic.Ring
 # Foundations for Branch 1 (absorbable residual pairs, `D ≅ C_p × C_p`)
 
 Provides the abstract `𝔽_p`-linear algebra framework and shared reductions for all absorbable
-pair cases with elementary abelian rank-two third layer `D ≅ C_p × C_p` (§§13.3, 13.9, 13.10, 24.2):
+pair cases with elementary abelian rank-two third layer `D ≅ C_p × C_p` (appendix §§R13.3, R13.9, R13.10, 24.2):
 
 1. `AbsorbAlg` and `evalAbsorb`: reduced `(β, Γ)` algebra on `V₁ × V₁ → W_bar` and
-   `V₁ → Hom(W_bar, 𝔽_p²)` and Eq. (13.1) `f(x, z) = α(x) + Γ(∑ b_i z_i)(ι x) + T(z)`.
+   `V₁ → Hom(W_bar, 𝔽_p²)` and Eq. (R13.1) of the appendix `f(x, z) = α(x) + Γ(∑ b_i z_i)(ι x) + T(z)`.
 2. `fibreBoundWF_of_noncyclic_not_dvd_n` (`p ∤ W.n`) and `fibreBoundWF_of_absorbAlg_density`
    (the exact bridge from `𝔽_p`-density `p ^ (-(2 + mW))` to `FibreBoundWF` when `p ∣ W.n`).
 3. `PartialSplit` and `absorbAlg_density_of_partial_split` (Lemma N3: partial 2-split gives
@@ -110,7 +110,7 @@ private theorem finrank_map_eq_of_inj {K V W : Type*} [Field K]
 
 end FinrankHelpers
 
-/-! ### 1. Abstract reduced algebra `AbsorbAlg` and Eq. (13.1) -/
+/-! ### 1. Abstract reduced algebra `AbsorbAlg` and Eq. (R13.1) of the appendix -/
 
 section AbsorbAlgDefs
 
@@ -284,7 +284,7 @@ theorem quotInert_inertKer_eq_bot (alg : AbsorbAlg p V W) :
 
 end AbsorbAlg
 
-/-- Evaluation of Eq. (13.1):
+/-- Evaluation of Eq. (R13.1) of the appendix:
 `f(x, z) = α(x) + Γ(∑ b_i z_i)(ι x) + ∑ c_{rls} Γ(z_s)(β(z_r, z_l))`. -/
 @[expose] noncomputable def evalAbsorb {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [AddCommGroup W] [Module (ZMod p) W]
@@ -445,7 +445,7 @@ theorem weff_le_log_card_ker_zpow {p : ℕ} [Fact p.Prime] {G : Type*} [Group G]
     (Nat.pow_le_pow_iff_right hp.one_lt).mp hcard_le
   exact hle_weff.trans hfin_le
 
-/-- **Bridge Theorem (Eq. 13.1):** For `D ≅ C_p × C_p`, `(p : ℤ) ∣ W.n`, and absorbable
+/-- **Bridge Theorem (Eq. R13.1):** For `D ≅ C_p × C_p`, `(p : ℤ) ∣ W.n`, and absorbable
 pairs, any density bound `|X × V₁^m| ≤ p ^ (2 + mW) * #{evalAbsorb = 0}` on the reduced
 `AbsorbAlg` immediately yields `FibreBoundWF G h3 W`. -/
 theorem fibreBoundWF_of_absorbAlg_density.{u} {p : ℕ} [Fact p.Prime] {G : Type u} [Group G]
@@ -1073,7 +1073,7 @@ section StructuralLemmas
 
 /-- **Lemma N12a (Vanishing-`Q_s` Lemma, all `p ≥ 2`, all `m ≥ 1`):**
 if `d r l s := c r l s - c l r s` satisfies `∑ r l, d r s l * a r * a l = 0` for every `s` and
-every `a : Fin m → ZMod p`, then the cubic `T(z)` vanishes identically on `V ^ m`, so Eq. (13.1)
+every `a : Fin m → ZMod p`, then the cubic `T(z)` vanishes identically on `V ^ m`, so Eq. (R13.1) of the appendix
 holds with density `≥ p ^ (-2)`. -/
 theorem absorbAlg_density_of_vanishing_Q {p : ℕ} [Fact p.Prime] {V W X : Type*}
     [AddCommGroup V] [Module (ZMod p) V] [Finite V]
