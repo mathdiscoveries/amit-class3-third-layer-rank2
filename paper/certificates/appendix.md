@@ -1,8 +1,6 @@
 # Appendix. Complete written proofs of the two main theorems
 
-This appendix accompanies *Identity Fibres of Word Maps on Finite Nilpotent
-Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or
-Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture*. It is
+This appendix accompanies *Word maps in nilpotency class three*. It is
 part of that paper and is supplied with it as `certificates/appendix.md`,
 together with the program `certificates/h4p2.cpp`. The paper proves the rows
 marked "this text" in its two case tables. For every other row the tables name

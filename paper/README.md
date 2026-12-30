@@ -24,3 +24,4 @@ These files belong to the edition 2026-12-30-v7 of the paper.
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `bb95cf2b172a733daaecfe8bc56e702e76a9c03de74d908298ad201628ec20ba`; of this copy: `c32254b3aa5e6decc1e80fa4bccac6601f8d28d8a58eced199814d6519374ac3`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. Also, the description explains local file access. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `e46084afd6a7709245362cf87a8d4a1d521dc233348d2c63a7a5fe151cdf1d5c`.
+- `certificates/appendix.md`: corrected after the PDFs were made; they stay the same. SHA-256 of the original: `b8b203a0dfe3fb5a7386086854c7db2701ac9732daed80c01d3c7a6b02edb8f1`; of this copy: `373d5d5a774abe5e4a372a71234394e2b11b18b417be41c4bd5f1893d5786e41`.
