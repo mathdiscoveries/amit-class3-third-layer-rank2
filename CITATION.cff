@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture"
+title: "Word maps in nilpotency class three"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

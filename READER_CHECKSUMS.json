@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "016101a4b3b690ad3cbe2387f84b1ac54b54a0b9b23f3b82dabbc1a5a33912ee",
+      "source_lines": 80,
+      "reader_sha256": "68d50d80d55a1ce12445e5daecc55a3dc953c309c493aca17f007d44d0774043",
+      "reader_lines": 270,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "AmitClass3Rank2/AbelianSampling.lean",
       "source_sha256": "8cb40dc2b1636d2e3d7b2774550ff21951defa3b98687a197a270f5c504d0fb8",
       "source_lines": 899,
@@ -6636,11 +6644,11 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "372ff95ab6acdd1ee5e65a57672f4c4062a421ca126e9c3c602217a997aff65f",
+      "source_sha256": "1bbccd7647a40d10640abd6285a5371af247f87a586f006cf754f397777507b8",
       "source_lines": 487,
-      "reader_sha256": "4c5f6bcfa462913e7eed84a71994b903fd18b22815348721f4131797ff2177f5",
+      "reader_sha256": "6de2719918729411a28f0b1ed7d4d1a803b2eadc44210a1e9701cf3f6e8b6894",
       "reader_lines": 484,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
   ]
 }

@@ -1,4 +1,4 @@
-# Identity Fibres of Word Maps on Finite Nilpotent Groups of Class at Most Three Whose Sylow Third Layers Are Cyclic or Elementary Abelian of Rank Two: a Partial Case of the Amit Conjecture
+# Word maps in nilpotency class three
 
 Standalone Lean 4.35.0 + Mathlib formalization (`AmitClass3Rank2`) proving two partial cases of the Amit conjecture. Let `G` be a finite nilpotent group of nilpotency class at most `3`, let `w ∈ F_k` be a word in `k ≥ 1` letters, and let `N_w(1) = |{g ∈ G^k : w(g) = 1}|` be the size of the identity fibre of the word map.
 
